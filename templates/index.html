@@ -4,11 +4,25 @@
 <head>
     <meta charset="utf-8" />
     <title>Phish Hunter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
 <body>
-    <h1>phishhunter</h1>
-    <p>Flask running successfully</p>
+    <h1>phishhunter (V1.2)</h1>
+    <p>Database Connection Test</p>
+
+    {% for email in emails %}
+        <div class="email-card">
+
+            <h3>subject: {{ email[2] }}<h3>
+            <p><strong>sender:</strong> {{ email[1] }}</p>
+            <p><strong>body:</strong> {{ email[3] }}</p>
+            <p><strong>url:</strong> {{ email[4] }}</p>
+            <hr>
+            <p>Debug ID: {{ email[0] }}</p>
+        
+        </div>
+    {% endfor %}
 </body>
 
 </html>
