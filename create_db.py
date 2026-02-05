@@ -1,4 +1,11 @@
 import sqlite3
+import os
+
+db_name="database.db"
+
+if os.path.exists(db_name):
+    os.remove(db_name)
+    print("旧数据库已成功删除")
 
 conn = sqlite3.connect("database.db")
 cursor = conn.cursor()
@@ -11,7 +18,8 @@ CREATE TABLE emails (
     subject TEXT,
     body TEXT,
     url TEXT,
-    type INTEGER
+    is_fake INTEGER,
+    explanation TEXT
 )
 ''')
 
@@ -20,18 +28,18 @@ cursor.execute('''
 CREATE TABLE results (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     choice TEXT,
-    type_2 INTEGER
+    is_correct INTEGER
 )
 ''')
 
 #示例测试数据
 cursor.execute('''
-INSERT INTO emails (sender, subject, body, url, type)
-VALUES (?, ?, ?, ?, ?)
+INSERT INTO emails (sender, subject, body, url, is_fake, explanation)
+VALUES (?, ?, ?, ?, ?, ?)
 ''',
-('a', 'b', 'c', 'd', 0))
+('a', 'b', 'c', 'd', 0, 'e'))
 
 conn.commit()
 conn.close()
 
-print("成功生成基础数据库V1.0")
+print("成功生成数据库V1.1")
