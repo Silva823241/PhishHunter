@@ -18,7 +18,17 @@
             <p><strong>sender:</strong> {{ email[1] }}</p>
             <p><strong>body:</strong> {{ email[3] }}</p>
             <p><strong>url:</strong> {{ email[4] }}</p>
+
             <hr>
+
+            <form action="/submit" method="post">
+                <input type="hidden" name="email_id" value="{{ email[0] }}">
+                <button type="submit" name="user_choice" value="F">Phish </button>
+                <button type="submit" name="user_choice" value="T">Legit </button>
+            </form>
+
+            <hr>
+
             <p>Debug ID: {{ email[0] }}</p>
         
         </div>
