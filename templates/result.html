@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <div class="email-card">
+    
+        <h1>{{ feedback }}</h1>
+
+        <hr>
+
+        <h2>Expert Explanation:</h2>
+        <p>{{ explanation }}</p>
+
+        <hr>
+
+        <a href="/">
+            <button class="button">
+                Next Email
+            </button>
+        </a>
+    
+    </div>
+</body>
+</html>
