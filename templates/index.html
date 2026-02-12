@@ -8,28 +8,29 @@
 </head>
 
 <body>
-    <h1>phishhunter (V1.2)</h1>
+    <h1>phishhunter (V1.4.5)</h1>
     <p>Database Connection Test</p>
 
     {% for email in emails %}
         <div class="email-card">
+            <span class="category-tag">{{ email['category'] }}</span>
 
-            <h3>subject: {{ email[2] }}<h3>
-            <p><strong>sender:</strong> {{ email[1] }}</p>
-            <p><strong>body:</strong> {{ email[3] }}</p>
-            <p><strong>url:</strong> {{ email[4] }}</p>
+            <h3>{{ email['subject'] }}<h3>
+            <p><strong>sender:</strong> {{ email['sender'] }}</p>
+            <p><strong>body:</strong> {{ email['body'] }}</p>
+            <p><strong>url:</strong> {{ email['url'] }}</p>
 
             <hr>
 
             <form action="/submit" method="post">
-                <input type="hidden" name="email_id" value="{{ email[0] }}">
+                <input type="hidden" name="email_id" value="{{ email['id'] }}">
                 <button type="submit" name="user_choice" value="phish">Phish </button>
                 <button type="submit" name="user_choice" value="legit">Legit </button>
             </form>
 
             <hr>
 
-            <p>Debug ID: {{ email[0] }}</p>
+            <p>Debug ID: {{ email['id'] }}</p>
         
         </div>
     {% endfor %}
