@@ -18,7 +18,9 @@
             <h3>{{ email['subject'] }}<h3>
             <p><strong>sender:</strong> {{ email['sender'] }}</p>
             <p><strong>body:</strong> {{ email['body'] }}</p>
-            <p><strong>url:</strong> {{ email['url'] }}</p>
+            {% if email['url'] %}
+                <p><strong>Link:</strong><span class="fake-link">{{ email['url'] }}</span></p>
+            {% endif %}
 
             <hr>
 

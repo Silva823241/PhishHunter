@@ -40,13 +40,13 @@ CREATE TABLE results (
 )
 ''')
 
-#
+#testing插入示例测试数据
 print("正在插入数据...")
 emails_data = [
     ('sender_1', 'subject_1', 'body_1','url_1', 1, 'explanation_1', 'category_1'),
     ('sender_2', 'subject_2', 'body_2', None, 0, 'explanation_2', 'category_2')
 ]
-#示例测试数据
+
 cursor.executemany('''
 INSERT INTO emails (sender, subject, body, url, is_fake, explanation, category)
 VALUES (?, ?, ?, ?, ?, ?, ?)

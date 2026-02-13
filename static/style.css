@@ -1,0 +1,5 @@
+.fake-link {
+    color: #0000EE;
+    text-decoration: underline;
+    cursor: pointer;/*1.add tutorial 2.add a toast by JavaScript*/
+}
