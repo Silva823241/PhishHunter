@@ -9,14 +9,20 @@ def calculate_score(body, url, sender, subject):
     #body
     keywords = ["verify", "immediately", "urgent"]
     if body:
+        normalized_body = body.lower()
         for word in keywords:
-            if word in body.lower():
+            if word in normalized_body:
                 score += 10
     #url
     if url and "@" in url:
         score += 15
     #sender
+    if sender:
+        pass
     #subject
+    if subject:
+        if "urgent" in subject.lower():
+            score += 10
     
     return score 
 
@@ -72,15 +78,20 @@ def submit():
     player_thinks_phish = (user_choice == 'phish')
     truth_is_phish = (db_flag == 1)
 
-    judgment_is_correct = False
-    feedback_message = ""
+    judgment_is_correct = (player_thinks_phish == truth_is_phish)
 
-    if player_thinks_phish == truth_is_phish:
+    if judgment_is_correct:
         feedback_message = "The judgement was correct."
-        judgment_is_correct = True
     else:
         feedback_message = "The judgement was incorrect."
-        judgment_is_correct = False
+
+    cursor.execute('''
+        INSERT INTO results (email_id, choice, is_correct)
+        VALUES (?, ?, ?)
+    ''', (email_id, user_choice, 1 if judgment_is_correct else 0))
+    
+    conn.commit()
+    conn.close()
 
     return render_template("result.html",
                            feedback=feedback_message,
