@@ -1,30 +1,60 @@
 import sqlite3
-from flask import Flask, render_template, request, g
+from flask import Flask, render_template, request
+import re
+import tldextract
+import validators
 
 app = Flask(__name__)
 DATABASE = 'database.db'
 #业务逻辑函数
 def calculate_score(body, url, sender, subject):
     score = 0
-    #body
-    keywords = ["verify", "immediately", "urgent"]
-    if body:
-        normalized_body = body.lower()
-        for word in keywords:
-            if word in normalized_body:
-                score += 10
+    detection_logs = []
+
+    #body subject
+    urgent_patterns = [
+        r"\b(urgent|immediately|suspend|restrict|verify)\b",
+        r"\b(account.*lock|lock.*account)\b",
+        r"\b(password|credential|bank|update details)\b"
+    ]
+    text = (subject or "") + " " + (body or "")
+
+    for pattern in urgent_patterns:
+        if re.search(pattern, text, re.IGNORECASE):
+            score += 20
+            detection_logs.append(f"Detected urgency/threat language pattern: '{pattern.replace(r'\b', '').replace('(', '').replace(')', '')}'")
+            break
     #url
-    if url and "@" in url:
-        score += 15
+    if url:
+        #基础格式
+        if not validators.url(url):
+            score += 10
+            detection_logs.append("URL format is invalid.")
+        #域名欺诈与混淆检测
+        extracted = tldextract.extract(url)
+
+        #是否有IP地址
+        if validators.ipv4(extracted.domain) or re.match(r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$", extracted.domain):
+            score += 50
+            detection_logs.append("URL uses an IP address instead of a domain name.")
+        #链接加入@符号进行混淆
+        if "@" in url:
+            score += 25
+            detection_logs.append("URL contains '@' symbol, possibly to hide the true destination.")
+        #检查可疑的顶级域名
+        suspicious_tlds = ['xyz', 'top', 'club', 'info']
+        if extracted.suffix in suspicious_tlds:
+            score += 10
+            detection_logs.append(f"URL uses a Top-Level Domain: .{extracted.suffix}")
     #sender
     if sender:
-        pass
-    #subject
-    if subject:
-        if "urgent" in subject.lower():
-            score += 10
+        if not validators.email(sender):
+            score += 30
+            detection_logs.append("Sender email format is invalid.")
     
-    return score 
+    final_score = min(score, 100)
+    return final_score, detection_logs
+ 
 
 #基础设施函数infrastructure
 def get_db_connection():
@@ -67,7 +97,7 @@ def submit():
     db_flag = email_data['is_fake']
     explanation_text = email_data['explanation']
     
-    risk_score = calculate_score(
+    email_risk_score, system_analysis_logs = calculate_score(
         body = email_data['body'],
         url = email_data['url'],
         sender = email_data['sender'],
@@ -96,7 +126,8 @@ def submit():
     return render_template("result.html",
                            feedback=feedback_message,
                            explanation=explanation_text,
-                           score=risk_score,)
+                           score=email_risk_score,
+                           logs=system_analysis_logs,)
 
 if __name__ == "__main__":
     app.run(debug=True)
