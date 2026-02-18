@@ -3,6 +3,7 @@ from flask import Flask, render_template, request
 import re
 import tldextract
 import validators
+from difflib import SequenceMatcher
 
 app = Flask(__name__)
 DATABASE = 'database.db'
@@ -10,12 +11,33 @@ DATABASE = 'database.db'
 def calculate_score(sender, url, subject, body):
     score = 0
     detection_logs = []
+    target_brands = [
+                "paypal", "google", "microsoft", "amazon", 
+                "apple", "facebook", "netflix", "bankofamerica"
+            ]
 
     #sender
     if sender:
+        #基础格式
         if not validators.email(sender):
-            score += 40
+            score += 30
             detection_logs.append("Sender email format is invalid.")
+        #域名仿冒检测
+        else:
+            sender_extracted = tldextract.extract(sender)
+            sender_root = sender_extracted.domain.lower()
+            
+            if sender_root in target_brands:
+                pass
+            else:
+                for brand in target_brands:
+                    similarity = SequenceMatcher(None, sender_root, brand).ratio()
+                    if similarity >= 0.85:
+                        score += 45
+                        detection_logs.append(
+                            f"Sender domain '{sender_root}' impersonates '{brand}'"
+                        )
+                        break
     #url
     if url:
         #基础格式
@@ -23,10 +45,17 @@ def calculate_score(sender, url, subject, body):
             score += 10
             detection_logs.append("URL format is invalid.")
         #域名欺诈与混淆检测
-        extracted = tldextract.extract(url)
+        url_extracted = tldextract.extract(url)
+        #子域名品牌仿冒检测
+        for brand in target_brands:
+            if brand in url_extracted.subdomain:
+                if url_extracted.domain != brand:
+                    score += 45
+                    detection_logs.append(f"Suspicious subdomain contains '{brand}' but root domain is '{url_extracted.domain}'")
+                    break
 
         #是否有IP地址
-        if validators.ipv4(extracted.domain) or re.match(r"^\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}$", extracted.domain):
+        if validators.ipv4(url_extracted.domain):
             score += 50
             detection_logs.append("URL uses an IP address instead of a domain name.")
         #链接加入@符号进行混淆
@@ -35,9 +64,9 @@ def calculate_score(sender, url, subject, body):
             detection_logs.append("URL contains '@' symbol, possibly to hide the true destination.")
         #检查可疑的顶级域名
         suspicious_tlds = ['xyz', 'top', 'club', 'info', 'shop']
-        if extracted.suffix in suspicious_tlds:
+        if url_extracted.suffix in suspicious_tlds:
             score += 10
-            detection_logs.append(f"URL uses a Top-Level Domain: .{extracted.suffix}")
+            detection_logs.append(f"URL uses a Top-Level Domain: .{url_extracted.suffix}")
     #subject and body
     text = (subject or "") + " " + (body or "")
 
