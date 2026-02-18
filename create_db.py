@@ -17,11 +17,11 @@ print("正在创建emails表...")
 cursor.execute('''
 CREATE TABLE emails (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    sender TEXT NOT NULL,
-    subject TEXT NOT NULL,
-    body TEXT NOT NULL,
-    url TEXT,
     is_fake INTEGER NOT NULL,
+    sender TEXT NOT NULL,
+    url TEXT,
+    subject TEXT NOT NULL,
+    body TEXT NOT NULL, 
     explanation TEXT,
     category TEXT NOT NULL
 )
@@ -43,16 +43,16 @@ CREATE TABLE results (
 #testing插入示例测试数据
 print("正在插入数据...")
 emails_data = [
-    ('sender_1', 'subject_1', 'body_1','url_1', 1, 'explanation_1', 'category_1'),
-    ('sender_2', 'subject_2', 'body_2', None, 0, 'explanation_2', 'category_2')
+    (1, 'sender_1', 'url_1','subject_1', 'body_1', 'explanation_1', 'category_1'),
+    (0, 'sender_2', None,'subject_2', 'body_2',  'explanation_2', 'category_2')
 ]
 
 cursor.executemany('''
-INSERT INTO emails (sender, subject, body, url, is_fake, explanation, category)
+INSERT INTO emails (is_fake, sender, url, subject, body, explanation, category)
 VALUES (?, ?, ?, ?, ?, ?, ?)
 ''', emails_data)
 
 conn.commit()
 conn.close()
 
-print("成功生成数据库V1.4.5")
+print("成功生成数据库V1.6.1")

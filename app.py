@@ -7,23 +7,15 @@ import validators
 app = Flask(__name__)
 DATABASE = 'database.db'
 #业务逻辑函数
-def calculate_score(body, url, sender, subject):
+def calculate_score(sender, url, subject, body):
     score = 0
     detection_logs = []
 
-    #body subject
-    urgent_patterns = [
-        r"\b(urgent|immediately|suspend|restrict|verify)\b",
-        r"\b(account.*lock|lock.*account)\b",
-        r"\b(password|credential|bank|update details)\b"
-    ]
-    text = (subject or "") + " " + (body or "")
-
-    for pattern in urgent_patterns:
-        if re.search(pattern, text, re.IGNORECASE):
-            score += 20
-            detection_logs.append(f"Detected urgency/threat language pattern: '{pattern.replace(r'\b', '').replace('(', '').replace(')', '')}'")
-            break
+    #sender
+    if sender:
+        if not validators.email(sender):
+            score += 40
+            detection_logs.append("Sender email format is invalid.")
     #url
     if url:
         #基础格式
@@ -39,18 +31,28 @@ def calculate_score(body, url, sender, subject):
             detection_logs.append("URL uses an IP address instead of a domain name.")
         #链接加入@符号进行混淆
         if "@" in url:
-            score += 25
+            score += 30
             detection_logs.append("URL contains '@' symbol, possibly to hide the true destination.")
         #检查可疑的顶级域名
-        suspicious_tlds = ['xyz', 'top', 'club', 'info']
+        suspicious_tlds = ['xyz', 'top', 'club', 'info', 'shop']
         if extracted.suffix in suspicious_tlds:
             score += 10
             detection_logs.append(f"URL uses a Top-Level Domain: .{extracted.suffix}")
-    #sender
-    if sender:
-        if not validators.email(sender):
-            score += 30
-            detection_logs.append("Sender email format is invalid.")
+    #subject and body
+    text = (subject or "") + " " + (body or "")
+
+    urgent_patterns = [
+        r"\b(urgent|immediately|suspend|restrict|verify)\b",
+        r"\b(account.*lock|lock.*account)\b",
+        r"\b(password|credential|bank|update details)\b"
+    ]
+    
+    for pattern in urgent_patterns:
+        match = re.search(pattern, text, re.IGNORECASE)
+        if match:
+            score += 15
+            detection_logs.append(f"Detected urgency language pattern: '{match.group()}'")
+            break
     
     final_score = min(score, 100)
     return final_score, detection_logs
