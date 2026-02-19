@@ -43,8 +43,46 @@ CREATE TABLE results (
 #testing插入示例测试数据
 print("正在插入数据...")
 emails_data = [
-    (1, 'sender_1', 'url_1','subject_1', 'body_1', 'explanation_1', 'category_1'),
-    (0, 'sender_2', None,'subject_2', 'body_2',  'explanation_2', 'category_2')
+    (   0,
+        'no-reply@accounts.google.com',
+        'https://myaccount.google.com/notifications',
+        'Security alert',
+        "We noticed a new sign-in to your Google Account. If this was you, you don't need to do anything. If not, we'll help you secure your account.",
+        'explanation_0',
+        'category_0'
+    ),
+    (   1,
+        'no-reply@accounts.google.com',
+        'https://myaccount.google.com.security-alert.xyz/notifications',
+        'Security alert',
+        "We noticed a new sign-in to your Google Account. If this was you, you don't need to do anything. If not, we'll help you secure your account.",
+        'explanation_1',
+        'category_1'
+    ),
+    (   1,
+        'service@paypa1.co.uk',
+        'http://192.168.1.50/uk/resolution-centre',
+        'Receipt for your payment to Netflix',
+        'Hello. You sent a payment of £15.99 GBP to Netflix. It may take a few moments for this transaction to appear in your account. If you did not authorize this, verify your details immediately to cancel the payment: http://192.168.1.50/uk/resolution-centre',
+        'explanation_2',
+        'category_2'
+    ),
+    (   1,
+        'microsoft-support-team',
+        'one.microsoft.com-update/storage',
+        'Action Required: Update details for your OneDrive account',
+        'Your cloud storage is almost full. You have used 92% of your 100 GB. To keep your service active, please update details for your subscription.',
+        'explanation_4',
+        'category_4'
+    ),
+    (   1,
+        'account-security@amazon.com',
+        'https://www.amazon.com@security-check.top/login',
+        'Security Alert: Your Amazon account is locked',
+        'We have detected unusual activity. To prevent a permanent account lock, please sign in at the link below to verify your identity.', 
+        'explanation_5', 
+        'category_5'
+    )
 ]
 
 cursor.executemany('''
@@ -55,4 +93,4 @@ VALUES (?, ?, ?, ?, ?, ?, ?)
 conn.commit()
 conn.close()
 
-print("成功生成数据库V1.6.1")
+print("成功生成数据库V1.6.3")

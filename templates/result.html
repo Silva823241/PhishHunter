@@ -11,11 +11,19 @@
     <div class="email-card">
     
         <h1>{{ feedback }}</h1>
-        <div class=".analysis-box">
+        <div class="analysis-box">
             
             <h3>PhishHunter Analysis</h3>
             <p>System Detected Risk: <strong>{{ score }}</strong> / 100</p>
-            <p><small>(Detailed detection rules will be added)</small></p>
+            {% if logs %}
+                <ul>
+                {% for log in logs %}
+                    <li>{{ log }}</li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                    <p>No indicators patterns detected.</p>
+            {% endif %}
 
         </div>
 
@@ -23,8 +31,6 @@
 
         <h2>Expert Explanation:</h2>
         <p>{{ explanation }}</p>
-
-        <hr>
 
         <a href="/">
             <button class="button">

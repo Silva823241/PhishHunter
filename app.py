@@ -32,7 +32,7 @@ def calculate_score(sender, url, subject, body):
             else:
                 for brand in target_brands:
                     similarity = SequenceMatcher(None, sender_root, brand).ratio()
-                    if similarity >= 0.85:
+                    if similarity >= 0.80:
                         score += 45
                         detection_logs.append(
                             f"Sender domain '{sender_root}' impersonates '{brand}'"

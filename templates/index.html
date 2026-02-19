@@ -8,8 +8,7 @@
 </head>
 
 <body>
-    <h1>phishhunter (V1.4.5)</h1>
-    <p>Database Connection Test</p>
+    <h1>phishhunter (V1.6.3)</h1>
 
     {% for email in emails %}
         <div class="email-card">
@@ -22,8 +21,6 @@
                 <p><strong>Link:</strong><span class="fake-link">{{ email['url'] }}</span></p>
             {% endif %}
 
-            <hr>
-
             <form action="/submit" method="post">
                 <input type="hidden" name="email_id" value="{{ email['id'] }}">
                 <button type="submit" name="user_choice" value="phish">Phish </button>
@@ -31,8 +28,6 @@
             </form>
 
             <hr>
-
-            <p>Debug ID: {{ email['id'] }}</p>
         
         </div>
     {% endfor %}
