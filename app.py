@@ -1,15 +1,17 @@
 import sqlite3
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, session, redirect, url_for
 import re
 import tldextract
 import validators
 from difflib import SequenceMatcher
+import random
 
 app = Flask(__name__)
+app.secret_key = 'dev-secret'
 DATABASE = 'database.db'
-#业务逻辑函数
+#检测引擎the detection engine
 def calculate_score(sender, url, subject, body):
-    score = 0
+    risk_score = 0
     detection_logs = []
     target_brands = [
                 "paypal", "google", "microsoft", "amazon", 
@@ -18,54 +20,55 @@ def calculate_score(sender, url, subject, body):
 
     #sender
     if sender:
-        #基础格式
+        #基础格式syntax validation
         if not validators.email(sender):
-            score += 30
+            risk_score += 30
             detection_logs.append("Sender email format is invalid.")
-        #域名仿冒检测
+        #域名仿冒检测domain impersonation detection
         else:
             sender_extracted = tldextract.extract(sender)
+            #二级域名常代表品牌名Second-Level Domain represents the brand name
             sender_root = sender_extracted.domain.lower()
             
             if sender_root in target_brands:
                 pass
             else:
                 for brand in target_brands:
+                    #同形异义词攻击homographic attacks
                     similarity = SequenceMatcher(None, sender_root, brand).ratio()
                     if similarity >= 0.80:
-                        score += 45
+                        risk_score += 45
                         detection_logs.append(
                             f"Sender domain '{sender_root}' impersonates '{brand}'"
                         )
                         break
     #url
     if url:
-        #基础格式
+        #基础格式syntax validation
         if not validators.url(url):
-            score += 10
+            risk_score += 10
             detection_logs.append("URL format is invalid.")
-        #域名欺诈与混淆检测
+
         url_extracted = tldextract.extract(url)
-        #子域名品牌仿冒检测
+        #子域名混淆subdomain obfuscation
         for brand in target_brands:
             if brand in url_extracted.subdomain:
                 if url_extracted.domain != brand:
-                    score += 45
+                    risk_score += 45
                     detection_logs.append(f"Suspicious subdomain contains '{brand}' but root domain is '{url_extracted.domain}'")
                     break
-
-        #是否有IP地址
+        #IP地址ip address
         if validators.ipv4(url_extracted.domain):
-            score += 50
+            risk_score += 50
             detection_logs.append("URL uses an IP address instead of a domain name.")
-        #链接加入@符号进行混淆
+
         if "@" in url:
-            score += 30
+            risk_score += 30
             detection_logs.append("URL contains '@' symbol, possibly to hide the true destination.")
-        #检查可疑的顶级域名
+        #可疑的顶级域名suspicious Top-Level Domains
         suspicious_tlds = ['xyz', 'top', 'club', 'info', 'shop']
         if url_extracted.suffix in suspicious_tlds:
-            score += 10
+            risk_score += 10
             detection_logs.append(f"URL uses a Top-Level Domain: .{url_extracted.suffix}")
     #subject and body
     text = (subject or "") + " " + (body or "")
@@ -75,82 +78,121 @@ def calculate_score(sender, url, subject, body):
         r"\b(account.*lock|lock.*account)\b",
         r"\b(password|credential|bank|update details)\b"
     ]
-    
+    #正则匹配regular expression match
     for pattern in urgent_patterns:
         match = re.search(pattern, text, re.IGNORECASE)
         if match:
-            score += 15
+            risk_score += 15
             detection_logs.append(f"Detected urgency language pattern: '{match.group()}'")
             break
     
-    final_score = min(score, 100)
+    final_score = min(risk_score, 100)
     return final_score, detection_logs
  
 
-#基础设施函数infrastructure
+#辅助函数helper function
 def get_db_connection():
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn
 
 #主页homepage
-@app.route("/")
+@app.route("/", methods=['GET', 'POST'])
 def home():
-    conn = get_db_connection()
-    cursor = conn.cursor()
+    if request.method == 'POST':
+        player_name = request.form.get('player_name')
+        game_mode = request.form.get('game_mode')
 
-    cursor.execute('SELECT * FROM emails')
-    emails = cursor.fetchall()
-    conn.close()
+        session.clear()
+        session['player_name'] = player_name
+        session['game_mode'] = game_mode
+        session['player_score'] = 0
+        session['score_history'] = []
 
-    return render_template("index.html", emails=emails)
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute('SELECT id FROM emails WHERE is_fake = 1 ORDER BY RANDOM() LIMIT 4')
+        phish_ids = [row['id'] for row in cursor.fetchall()]
+        cursor.execute('SELECT id FROM emails WHERE is_fake = 0 ORDER BY RANDOM() LIMIT 1')
+        legit_ids = [row['id'] for row in cursor.fetchall()]
+        conn.close()
+
+        deck = phish_ids + legit_ids
+        random.shuffle(deck)
+
+        session['email_queue'] = deck
+        session['email_count'] = len(deck)
+
+        return redirect(url_for('play'))
+
+    return render_template("welcome.html")
 
 #提交处理submit
 @app.route("/submit", methods=['POST'])
 def submit():
+    #获取数据
     email_id = request.form.get('email_id')
-    user_choice = request.form.get('user_choice')
+    player_choice = request.form.get('player_choice')
 
+    #从Session队列中移除当前题目
+    if 'email_queue' in session and len(session['email_queue']) > 0:
+        #转成字符串进行比较
+        if str(session['email_queue'][0]) == str(email_id):
+            email_queue = session['email_queue']
+            email_queue.pop(0)
+            session['email_queue'] = email_queue
+            session.modified = True
+
+    #从数据库获取邮件数据
     conn = get_db_connection()
     cursor = conn.cursor()
-#查询多个字段并传给函数 calculate_score使用query fields to pass into the calculate_score function
-    cursor.execute('''
-        SELECT is_fake, explanation, body, url, sender, subject
-        FROM emails WHERE id = ?
-    ''', (email_id,))
+    cursor.execute('SELECT is_fake, explanation, body, url, sender, subject FROM emails WHERE id = ?', (email_id,))
     email_data =cursor.fetchone()
 
-#错误处理机制error handling mechanism
+    #错误处理机制error handling mechanism
     if not email_data:
         conn.close()
         return "Error: Email not found", 404
 
-    db_flag = email_data['is_fake']
-    explanation_text = email_data['explanation']
-    
+    #调用检测引擎生成分析数据
     email_risk_score, system_analysis_logs = calculate_score(
-        body = email_data['body'],
-        url = email_data['url'],
         sender = email_data['sender'],
-        subject = email_data['subject']
+        url = email_data['url'],
+        subject = email_data['subject'],
+        body = email_data['body']
     )
+    #调用户数据生成基本数据
+    explanation_text = email_data['explanation']
+    actual_status = email_data['is_fake']
 
-#判断玩家对错valuate whether if the player is right or wrong
-    player_thinks_phish = (user_choice == 'phish')
-    truth_is_phish = (db_flag == 1)
+    #判断玩家对错compare user's judgment and truth
+    #布尔逻辑比较boolean logic comparison
+    player_guessed_phish = (player_choice == 'phish')
+    actually_is_phish = (actual_status == 1)
 
-    judgment_is_correct = (player_thinks_phish == truth_is_phish)
-
+    judgment_is_correct = (player_guessed_phish == actually_is_phish)
+    #生成反馈文本
     if judgment_is_correct:
         feedback_message = "The judgement was correct."
     else:
         feedback_message = "The judgement was incorrect."
 
+    #游戏日志，记录每一题的得分情况
+    history = session.get('score_history', [])
+    history.append({
+        'id': email_id,
+        'correct': judgment_is_correct,
+        'player_choice': player_choice,
+        'risk_score': email_risk_score
+    })
+    session['score_history'] = history
+
+    player_name = session.get('player_name', 'Unknown Agent')
+
     cursor.execute('''
-        INSERT INTO results (email_id, choice, is_correct)
-        VALUES (?, ?, ?)
-    ''', (email_id, user_choice, 1 if judgment_is_correct else 0))
-    
+        INSERT INTO results (email_id, player_name, choice, is_correct)
+        VALUES (?, ?, ?, ?)
+    ''', (email_id, player_name, player_choice, 1 if judgment_is_correct else 0))
     conn.commit()
     conn.close()
 

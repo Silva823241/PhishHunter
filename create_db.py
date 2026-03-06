@@ -1,10 +1,10 @@
 import sqlite3
 import os
 
-db_name="database.db"
+database="database.db"
 
-if os.path.exists(db_name):
-    os.remove(db_name)
+if os.path.exists(database):
+    os.remove(database)
     print("旧数据库已成功删除")
 
 conn = sqlite3.connect("database.db")
@@ -33,6 +33,7 @@ cursor.execute('''
 CREATE TABLE results (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     email_id INTEGER NOT NULL,
+    player_name TEXT NOT NULL,
     choice TEXT NOT NULL,
     is_correct INTEGER NOT NULL,
                
@@ -48,7 +49,7 @@ emails_data = [
         'https://myaccount.google.com/notifications',
         'Security alert',
         "We noticed a new sign-in to your Google Account. If this was you, you don't need to do anything. If not, we'll help you secure your account.",
-        'explanation_0',
+        "LEGITIMATE. This is safe. Look at the link: it starts with 'myaccount.google.com'. Because the end of the domain is exactly 'google.com', you can trust it. Always check the very end of the website address (Root Domain) before clicking.",
         'category_0'
     ),
     (   1,
@@ -56,7 +57,7 @@ emails_data = [
         'https://myaccount.google.com.security-alert.xyz/notifications',
         'Security alert',
         "We noticed a new sign-in to your Google Account. If this was you, you don't need to do anything. If not, we'll help you secure your account.",
-        'explanation_1',
+        "PHISHING. Don't be fooled by the first part! The URL is '...google.com.security-alert.xyz'. Attackers put 'google' at the front to trick you, but the real site is at the end: 'security-alert.xyz'.",
         'category_1'
     ),
     (   1,
@@ -64,7 +65,7 @@ emails_data = [
         'http://192.168.1.50/uk/resolution-centre',
         'Receipt for your payment to Netflix',
         'Hello. You sent a payment of £15.99 GBP to Netflix. It may take a few moments for this transaction to appear in your account. If you did not authorize this, verify your details immediately to cancel the payment: http://192.168.1.50/uk/resolution-centre',
-        'explanation_2',
+        "PHISHING. First, the sender says 'paypa1' instead of 'paypal'. Second, the link uses a raw IP address (192.168.1.50) instead of a secure domain name. Official companies never use raw numbers like this.",
         'category_2'
     ),
     (   1,
@@ -72,7 +73,7 @@ emails_data = [
         'one.microsoft.com-update/storage',
         'Action Required: Update details for your OneDrive account',
         'Your cloud storage is almost full. You have used 92% of your 100 GB. To keep your service active, please update details for your subscription.',
-        'explanation_4',
+        "PHISHING. First, check the sender: 'microsoft-support-team', it has no '@domain.com' part! Real emails must have a domain (like @microsoft.com). Second, the URL attempts to mimic Microsoft using hyphens, but it is not hosted on the official 'microsoft.com'.",
         'category_4'
     ),
     (   1,
@@ -80,7 +81,7 @@ emails_data = [
         'https://www.amazon.com@security-check.top/login',
         'Security Alert: Your Amazon account is locked',
         'We have detected unusual activity. To prevent a permanent account lock, please sign in at the link below to verify your identity.', 
-        'explanation_5', 
+        "PHISHING. See the '@' symbol in the link? Browsers ignore everything before the '@'. So while you see 'amazon.com', the browser actually takes you to the hacker's site: 'security-check.top'.",
         'category_5'
     )
 ]
@@ -93,4 +94,4 @@ VALUES (?, ?, ?, ?, ?, ?, ?)
 conn.commit()
 conn.close()
 
-print("成功生成数据库V1.6.3")
+print("成功生成数据库V1.7.3")
