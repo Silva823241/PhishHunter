@@ -1,0 +1,33 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="utf-8" />
+    <title>Phish Hunter - In Game</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+    <h1>V1.7.1</h1>
+    <span class="category-tag">{{ email['category'] }}</span>
+
+        <div class="email-card">
+            <h3>{{ email['subject'] }}<h3>
+            <p>sender: {{ email['sender'] }}</p>
+            <p>body: {{ email['body'] }}</p>
+
+            {% if email['url'] %}
+                <p>Link:<span class="fake-link">{{ email['url'] }}</span></p>
+            {% endif %}
+
+            <hr>
+            <form action="/submit" method="post">
+                <input type="hidden" name="email_id" value="{{ email['id'] }}">
+                <button type="submit" name="player_choice" value="phish">Phish </button>
+                <button type="submit" name="player_choice" value="legit">Legit </button>
+            </form>        
+        </div>
+
+</body>
+
+</html>

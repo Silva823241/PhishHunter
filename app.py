@@ -96,9 +96,10 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
-#主页homepage
+#首页home
 @app.route("/", methods=['GET', 'POST'])
 def home():
+    #POST请求
     if request.method == 'POST':
         player_name = request.form.get('player_name')
         game_mode = request.form.get('game_mode')
@@ -107,7 +108,7 @@ def home():
         session['player_name'] = player_name
         session['game_mode'] = game_mode
         session['player_score'] = 0
-        session['score_history'] = []
+        session['audit_logs'] = []
 
         conn = get_db_connection()
         cursor = conn.cursor()
@@ -124,8 +125,35 @@ def home():
         session['email_count'] = len(deck)
 
         return redirect(url_for('play'))
+    #GET请求
+    return render_template("home.html")
 
-    return render_template("welcome.html")
+#开始游玩
+@app.route("/play")
+def play():
+    if 'email_queue' not in session:
+        return redirect(url_for('home'))
+    if len(session['email_queue']) == 0:
+        return redirect(url_for('summarize'))
+    
+    current_email_id = session['email_queue'][0]
+    current_email_number = session['email_count'] - len(session['email_queue']) + 1
+    #有无提示模式
+    show_hint = False
+    if session.get('game_mode') == 'hint':
+        show_hint = True
+
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('SELECT * FROM emails WHERE id = ?', (current_email_id,))
+    email = cursor.fetchone()
+    conn.close()
+
+    return render_template("game.html", 
+                           email=email, 
+                           show_hint=show_hint,
+                           step=current_email_number,
+                           total=session['email_count'])
 
 #提交处理submit
 @app.route("/submit", methods=['POST'])
@@ -178,14 +206,14 @@ def submit():
         feedback_message = "The judgement was incorrect."
 
     #游戏日志，记录每一题的得分情况
-    history = session.get('score_history', [])
-    history.append({
+    audit_logs = session.get('audit_logs', [])
+    audit_logs.append({
         'id': email_id,
-        'correct': judgment_is_correct,
+        'is_correct': judgment_is_correct,
         'player_choice': player_choice,
         'risk_score': email_risk_score
     })
-    session['score_history'] = history
+    session['audit_logs'] = audit_logs
 
     player_name = session.get('player_name', 'Unknown Agent')
 
@@ -201,6 +229,46 @@ def submit():
                            explanation=explanation_text,
                            score=email_risk_score,
                            logs=system_analysis_logs,)
+
+#
+@app.route("/summarize")
+def summarize():
+    #从Session中提取用户的操作记录
+    audit_logs = session.get('audit_logs', [])
+    sample_size = len(audit_logs)
+
+    if sample_size == 0:
+        return redirect(url_for('home'))
+
+    #初始化计数器
+    correct_count = 0
+    false_positives = 0
+    false_negatives = 0
+
+    #检查用户的每次选择，分成三种情况
+    for record in audit_logs:
+        if record['is_correct']:
+            correct_count += 1
+        else:
+            if record['player_choice'] == 'phish':
+                #玩家选Phish，但结果错误，说明真相是Legit，误报 (FP)
+                false_positives += 1
+            elif record['player_choice'] == 'legit':
+                #玩家选Legit，但结果错误，说明真相是Phish，漏报 (FN)
+                false_negatives += 1
+
+    #计算百分比
+    accuracy = round((correct_count / sample_size) * 100, 1)
+    fp_rate = round((false_positives / sample_size) * 100, 1)
+    fn_rate = round((false_negatives / sample_size) * 100, 1)
+
+    return render_template("report.html", 
+                           sample_size=sample_size,
+                           correct_count=correct_count,
+                           accuracy=accuracy,
+                           fp_rate=fp_rate,
+                           fn_rate=fn_rate,
+                           audit_logs=audit_logs)
 
 if __name__ == "__main__":
     app.run(debug=True)
