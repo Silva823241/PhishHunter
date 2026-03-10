@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishHunter - Mission Briefing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+
+    <div class="home-container">
+        <h1>PhishHunter</h1>
+        
+        <form action="/" method="POST">
+            
+            <input type="text" name="player_name" placeholder="Agent Name" required autocomplete="off">
+            
+            <label class="toggle-wrapper">
+                <input type="checkbox" name="game_mode" value="hint" checked>
+                
+                <span class="face-container"><i></i></span>
+
+                <div class="mode-text">
+                    <span class="text-challenge">Challenge Mode</span>
+                    <span class="text-training">Training Mode</span>
+                </div>
+            </label>
+
+            <button type="submit" class="start-btn">Start Mission</button>
+            
+        </form>
+
+        <p>
+            <strong>Privacy & Ethics Notice:</strong> This is an academic project for UWS (COMP10034). 
+            Please use a nickname. <strong>Do not</strong> enter any real personal information, passwords, or sensitive data.
+        </p>
+    </div>
+
+</body>
+</html>

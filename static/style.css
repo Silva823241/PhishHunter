@@ -1,5 +1,154 @@
-.fake-link {
-    color: #0000EE;
-    text-decoration: underline;
-    cursor: pointer;/*1.add tutorial 2.add a toast by JavaScript*/
+/* GLOBAL SETTINGS 全局通用设置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* PAGE CENTERING */
+body.home-page, body.report-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: sans-serif; /* 基础字体 */
+}
+
+/* 毛玻璃卡片 */
+.home-container, .report-container {
+    text-align: center;
+}
+
+/* Toggle Switch component 开关组件 */
+.toggle-wrapper {
+    position: relative;
+    width: 350px;
+    height: 80px;
+    margin: 0 auto 30px auto;
+    cursor: pointer;
+    display: block;
+    user-select: none;
+}
+
+.toggle-wrapper input {
+    appearance: none;
+    display: none;
+}
+
+/* 背景胶囊 */
+.face-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 160px;
+    height: 80px;
+    background: #fe0000;
+    border-radius: 40px;
+    box-shadow: 0 15px 25px #fe000066;
+    transition: 0.5s;
+}
+
+.toggle-wrapper input:checked ~ .face-container {
+    background: #05be05;
+    box-shadow: 0 -15px 25px #05be0566;
+    transform: rotate(0deg);
+}
+
+/* 脸部构造 */
+.face-container i {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    width: 72px;
+    height: 72px;
+    background: #fff;
+    border-radius: 50%;
+    transition: 0.5s;
+}
+
+.toggle-wrapper input:checked ~ .face-container i {
+    left: 84px;
+    transform: rotate(0deg);
+}
+
+.face-container i::before {
+    content: '';
+    position: absolute;
+    top: 22px;
+    left: 14px;
+    width: 12px;
+    height: 12px;
+    background: #fe0000;
+    border-radius: 50%;
+    box-shadow: 31px 0 #fe0000;
+    transition: 0.5s;
+}
+
+.toggle-wrapper input:checked ~ .face-container i::before {
+    background: #05be05;
+    box-shadow: 31px 0 #05be05;
+}
+
+.face-container i::after {
+    content: '';
+    position: absolute;
+    bottom: 15px;
+    left: calc(50% - 15px);
+    width: 30px;
+    height: 6px;
+    border-radius: 6px;
+    background: #fe0000;
+    transition: 0.5s;
+}
+
+.toggle-wrapper input:checked ~ .face-container i::after {
+    bottom: 12px;
+    height: 15px;
+    border-radius: 0;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    background: #05be05;
+}
+
+/* 文字渐变逻辑辑 */
+.mode-text {
+    position: absolute;
+    left: 180px;
+    top: 0;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    width: 160px;
+}
+
+.text-challenge, .text-training {
+    position: absolute;
+    left: 0;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    white-space: nowrap;
+}
+
+/* Challenge Mode */
+.toggle-wrapper input:not(:checked) ~ .mode-text .text-challenge {
+    opacity: 1;
+    transform: translateY(0);
+    color: #fe0000;
+}
+.toggle-wrapper input:not(:checked) ~ .mode-text .text-training {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+/* Training Mode */
+.toggle-wrapper input:checked ~ .mode-text .text-challenge {
+    opacity: 0;
+    transform: translateY(-10px);
+}
+.toggle-wrapper input:checked ~ .mode-text .text-training {
+    opacity: 1;
+    transform: translateY(0);
+    color: #05be05;
 }

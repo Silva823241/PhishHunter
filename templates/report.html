@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PhishHunter - Mission Report</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="report-page">
+
+    <div class="report-container">
+        <h1>Mission Complete</h1>
+        <p>Agent: {{ session.get('player_name') }} | Sample Size: {{ sample_size }}</p>
+        <br>
+
+        <div>
+            <h2>Accuracy: {{ accuracy }}%</h2>
+            <p>False Positives (FP): {{ fp_rate }}%</p>
+            <p>False Negatives (FN): {{ fn_rate }}%</p>
+        </div>
+        <br><br>
+
+        <div>
+            <a href="/">
+                <button class="start-btn">Return to Base</button>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
