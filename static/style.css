@@ -137,7 +137,7 @@ body.home-page, body.report-page, body.game-page, body.result-page {
     transform: translateY(0);
     color: #05be05;
 }
-/* 表单基础样式 */
+/* 基础表单样式 */
 .action-form {
     display: flex;
     justify-content: center;
@@ -161,7 +161,7 @@ body.home-page, body.report-page, body.game-page, body.result-page {
     transition: 0.4s;
     outline: none;
 }
-/* 悬停 */
+/* 悬停效果 */
 .mission-btn:hover {
     background: rgba(255, 255, 255, 0.2);
     border-color: #fff;
@@ -219,4 +219,81 @@ body.home-page, body.report-page, body.game-page, body.result-page {
     background: #f00;
     box-shadow: 0 0 0 transparent;
     transform: rotate(-45deg) translate(10px, 10px);
+}
+/* 游戏主界面的大容器 */
+.game-container {
+    background-color: #9c1414;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-start;
+    /* gap: 20px; 邮件和提示之间的舒适间距，避免拥挤 */
+    /* max-width: 1000px; 限制最大宽度，防止在大屏幕上拉得太长 */
+    /* margin: 40px auto; 外边距：容器上下40，左右自动，效果为居中显示 */
+    padding: 20px;/* 内边距：容器和元素的间距 */
+}
+
+/* 邮件整体卡片 */
+.email-wrapper {
+    flex: 2;
+    background: #5a47ff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+/* 提示面板 */
+.hint-sidebar {
+    flex: 1;
+    background: #f0f7ff;
+    border-left: 4px solid #0056b3;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+/* Email Review Box 折叠面板 */
+.review-box {
+    margin: 20px 0;
+    background-color: #f8f9fa; /* 极浅的灰色背景，区分正文 */
+    border: 1px solid #ced4da;
+    border-radius: 8px;
+    padding: 12px 16px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.05); /* 内阴影，制造凹陷感 */
+}
+
+/* 折叠开关的样式 */
+.review-box summary {
+    font-weight: bold;
+    color: #333; /* 深灰色字体，显得更专业 */
+    background-color: #e9ecef; /* 浅灰色背景 */
+    padding: 12px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    outline: none;
+    list-style: none;/* 隐藏默认的黑色小三角（部分浏览器适用） */
+    display: block;
+    box-shadow: 0 4px 0 #ced4da;
+    transition: all 0.15s ease;
+}
+/* 隐藏部分浏览器(Chrome/Safari) 顽固的默认小三角 */
+.review-box summary::-webkit-details-marker {
+    display: none;
+}
+/* 悬停在开关上时 */
+.review-box summary:hover {
+    background-color: #dee2e6;
+}
+/* 点击瞬间的物理下沉效果 */
+.review-box summary:active {
+    transform: translateY(4px); 
+    box-shadow: 0 0 0 #ced4da; 
+}
+/* 展开后的邮件内部细节 */
+.review-box .email-content {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px dashed #adb5bd; /* 虚线分割线 */
+    font-size: 0.95em;
+    color: #495057;
+    line-height: 1.5;
 }

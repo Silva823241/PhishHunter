@@ -32,6 +32,21 @@
         <h2>Expert Explanation:</h2>
         <p>{{ explanation }}</p>
 
+        <details class="review-box">
+            <summary>Click to Review Original Email</summary>
+
+            <div class="email-content">
+                <p><strong>Subject:</strong> {{ email['subject'] }}</p>
+                <p><strong>Sender:</strong> {{ email['sender'] }}</p>
+                <p><strong>Body:</strong> {{ email['body'] }}</p>
+                {% if email['url'] %}
+                    <p><strong>Link:</strong> <span class="fake-link">{{ email['url'] }}</span></p>
+                {% endif %}
+            </div>
+
+        </details>
+        <br> 
+
         <a href="/play">
             <button class="button">
                 Next Email

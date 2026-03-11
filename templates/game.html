@@ -46,10 +46,10 @@
         {% if show_hint %}  
         <div class="hint-sidebar">
             <h3>Copilot</h3>
-            {% if system_logs %}
+            {% if logs %}
                 <p>The system flagged the following suspicious patterns:</p>
                 <ul>
-                {% for log in system_logs %}
+                {% for log in logs %}
                     <li>{{ log }}</li>
                 {% endfor %}
                 </ul>
