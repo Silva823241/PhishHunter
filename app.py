@@ -149,9 +149,18 @@ def play():
     email = cursor.fetchone()
     conn.close()
 
+    #获取系统的风险分析，将其作为Hint模式的提示
+    system_score, system_logs = calculate_score(
+        sender=email['sender'],
+        url=email['url'],
+        subject=email['subject'],
+        body=email['body']
+    )
+
     return render_template("game.html", 
                            email=email, 
                            show_hint=show_hint,
+                           logs=system_logs,
                            step=current_email_number,
                            total=session['email_count'])
 
@@ -183,7 +192,7 @@ def submit():
         return "Error: Email not found", 404
 
     #调用检测引擎生成分析数据
-    email_risk_score, system_analysis_logs = calculate_score(
+    system_score, system_logs = calculate_score(
         sender = email_data['sender'],
         url = email_data['url'],
         subject = email_data['subject'],
@@ -211,7 +220,7 @@ def submit():
         'id': email_id,
         'is_correct': judgment_is_correct,
         'player_choice': player_choice,
-        'risk_score': email_risk_score
+        'risk_score': system_score
     })
     session['audit_logs'] = audit_logs
 
@@ -227,8 +236,9 @@ def submit():
     return render_template("result.html",
                            feedback=feedback_message,
                            explanation=explanation_text,
-                           score=email_risk_score,
-                           logs=system_analysis_logs,)
+                           score=system_score,
+                           logs=system_logs,
+                           email=email_data)
 
 #
 @app.route("/summarize")

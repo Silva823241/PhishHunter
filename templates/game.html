@@ -1,33 +1,66 @@
-<!doctype html>
+<!DOCTYPE html>
 <html>
-
 <head>
-    <meta charset="utf-8" />
-    <title>Phish Hunter - In Game</title>
+    <meta charset="UTF-8">
+    <title>PhishHunter - Active Operation</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+<body class="game-page">
 
-<body>
-    <h1>V1.7.1</h1>
-    <span class="category-tag">{{ email['category'] }}</span>
+    <div class="game-container">
+        <div class="email-wrapper">
+            <div class="email-header">
+                <h2>Mission: {{ step }} / {{ total }}</h2>
+                <span class="category-tag">{{ email['category'] }}</span>
+            </div>
 
-        <div class="email-card">
-            <h3>{{ email['subject'] }}<h3>
-            <p>sender: {{ email['sender'] }}</p>
-            <p>body: {{ email['body'] }}</p>
+            <hr class="divider">
 
-            {% if email['url'] %}
-                <p>Link:<span class="fake-link">{{ email['url'] }}</span></p>
-            {% endif %}
+            <div class="email-body">
+                <h3>{{ email['subject'] }}<h3>
+                <p>sender: {{ email['sender'] }}</p>
+                <p>body: {{ email['body'] }}</p>
 
-            <hr>
-            <form action="/submit" method="post">
-                <input type="hidden" name="email_id" value="{{ email['id'] }}">
-                <button type="submit" name="player_choice" value="phish">Phish </button>
-                <button type="submit" name="player_choice" value="legit">Legit </button>
-            </form>        
+                {% if email['url'] %}
+                    <p>Link:<span class="fake-link">{{ email['url'] }}</span></p>
+                {% endif %}
+            </div>
+
+            <hr class="divider">
+            
+            <div class="email-actions">
+                <form action="/submit" method="post" class="action-form">
+                    <input type="hidden" name="email_id" value="{{ email['id'] }}">
+
+                    <button type="submit" name="player_choice" value="phish" class="mission-btn phish-btn">
+                        <span class="icon cross-icon"></span>
+                        Phish
+                    </button>
+                    <button type="submit" name="player_choice" value="legit"class="mission-btn legit-btn">
+                        <span class="icon check-icon"></span>
+                        Legit
+                    </button>
+                </form>
+            </div>
         </div>
-
+        {% if show_hint %}  
+        <div class="hint-sidebar">
+            <h3>Copilot</h3>
+            {% if system_logs %}
+                <p>The system flagged the following suspicious patterns:</p>
+                <ul>
+                {% for log in system_logs %}
+                    <li>{{ log }}</li>
+                {% endfor %}
+                </ul>
+            {% else %}
+                <p class="no-risk">No obvious phishing patterns detected by the engine.</p>
+            {% endif %}
+        </div>
+        {% endif %}
+    
+    </div>
+    <script src="{{ url_for('static', filename='game.js') }}"></script>
 </body>
 
 </html>

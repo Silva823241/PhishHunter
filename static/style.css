@@ -4,21 +4,19 @@
     padding: 0;
     box-sizing: border-box;
 }
-
 /* PAGE CENTERING */
-body.home-page, body.report-page {
+body.home-page, body.report-page, body.game-page, body.result-page {
+    background-color: #1a1a2e;
     display: flex;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
     font-family: sans-serif; /* 基础字体 */
 }
-
 /* 毛玻璃卡片 */
 .home-container, .report-container {
     text-align: center;
 }
-
 /* Toggle Switch component 开关组件 */
 .toggle-wrapper {
     position: relative;
@@ -29,12 +27,10 @@ body.home-page, body.report-page {
     display: block;
     user-select: none;
 }
-
 .toggle-wrapper input {
     appearance: none;
     display: none;
 }
-
 /* 背景胶囊 */
 .face-container {
     position: absolute;
@@ -47,13 +43,11 @@ body.home-page, body.report-page {
     box-shadow: 0 15px 25px #fe000066;
     transition: 0.5s;
 }
-
 .toggle-wrapper input:checked ~ .face-container {
     background: #05be05;
     box-shadow: 0 -15px 25px #05be0566;
     transform: rotate(0deg);
 }
-
 /* 脸部构造 */
 .face-container i {
     position: absolute;
@@ -65,12 +59,10 @@ body.home-page, body.report-page {
     border-radius: 50%;
     transition: 0.5s;
 }
-
 .toggle-wrapper input:checked ~ .face-container i {
     left: 84px;
     transform: rotate(0deg);
 }
-
 .face-container i::before {
     content: '';
     position: absolute;
@@ -83,12 +75,10 @@ body.home-page, body.report-page {
     box-shadow: 31px 0 #fe0000;
     transition: 0.5s;
 }
-
 .toggle-wrapper input:checked ~ .face-container i::before {
     background: #05be05;
     box-shadow: 31px 0 #05be05;
 }
-
 .face-container i::after {
     content: '';
     position: absolute;
@@ -100,7 +90,6 @@ body.home-page, body.report-page {
     background: #fe0000;
     transition: 0.5s;
 }
-
 .toggle-wrapper input:checked ~ .face-container i::after {
     bottom: 12px;
     height: 15px;
@@ -109,7 +98,6 @@ body.home-page, body.report-page {
     border-bottom-right-radius: 15px;
     background: #05be05;
 }
-
 /* 文字渐变逻辑辑 */
 .mode-text {
     position: absolute;
@@ -123,14 +111,12 @@ body.home-page, body.report-page {
     font-weight: bold;
     width: 160px;
 }
-
 .text-challenge, .text-training {
     position: absolute;
     left: 0;
     transition: opacity 0.4s ease, transform 0.4s ease;
     white-space: nowrap;
 }
-
 /* Challenge Mode */
 .toggle-wrapper input:not(:checked) ~ .mode-text .text-challenge {
     opacity: 1;
@@ -141,7 +127,6 @@ body.home-page, body.report-page {
     opacity: 0;
     transform: translateY(10px);
 }
-
 /* Training Mode */
 .toggle-wrapper input:checked ~ .mode-text .text-challenge {
     opacity: 0;
@@ -151,4 +136,87 @@ body.home-page, body.report-page {
     opacity: 1;
     transform: translateY(0);
     color: #05be05;
+}
+/* 表单基础样式 */
+.action-form {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+/* 基础按钮样式 */
+.mission-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px 40px;
+    font-size: 1.5em;
+    color: #fff;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.4s;
+    outline: none;
+}
+/* 悬停 */
+.mission-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: #fff;
+}
+.mission-btn .icon {
+    position: relative;
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    transition: 0.5s;
+}
+/* 未悬停时的方框形态 */
+.mission-btn .icon::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #fff;
+    box-shadow: 0 -27px 0 #fff;
+    transition: 0.5s;
+}
+.mission-btn .icon::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: #fff;
+    box-shadow: 27px 0 0 #fff;
+    transition: 0.5s;
+}
+/* 点击Legit按钮时，变形为绿色的勾Check */
+.legit-btn.is-clicked .check-icon {
+    transform: rotate(-45deg) translate(7px, -7px);
+}
+.legit-btn.is-clicked .check-icon::before {
+    background: #0f0;
+    box-shadow: 0 0 0 transparent;
+}
+.legit-btn.is-clicked .check-icon::after {
+    height: 50%;
+    background: #0f0;
+    box-shadow: 0 0 0 transparent;
+}
+/* 点击Phish按钮时，变形为红色的叉Cross */
+.phish-btn.is-clicked .cross-icon::before {
+    background: #f00;
+    box-shadow: 0 0 0 transparent;
+    transform: rotate(-45deg) translate(10px, -9px);
+}
+.phish-btn.is-clicked .cross-icon::after {
+    background: #f00;
+    box-shadow: 0 0 0 transparent;
+    transform: rotate(-45deg) translate(10px, 10px);
 }
