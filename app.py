@@ -112,9 +112,9 @@ def home():
 
         conn = get_db_connection()
         cursor = conn.cursor()
-        cursor.execute('SELECT id FROM emails WHERE is_fake = 1 ORDER BY RANDOM() LIMIT 4')
+        cursor.execute('SELECT id FROM emails WHERE is_phishing = 1 ORDER BY RANDOM() LIMIT 4')
         phish_ids = [row['id'] for row in cursor.fetchall()]
-        cursor.execute('SELECT id FROM emails WHERE is_fake = 0 ORDER BY RANDOM() LIMIT 1')
+        cursor.execute('SELECT id FROM emails WHERE is_phishing = 0 ORDER BY RANDOM() LIMIT 1')
         legit_ids = [row['id'] for row in cursor.fetchall()]
         conn.close()
 
@@ -183,7 +183,7 @@ def submit():
     #从数据库获取邮件数据
     conn = get_db_connection()
     cursor = conn.cursor()
-    cursor.execute('SELECT is_fake, explanation, body, url, sender, subject FROM emails WHERE id = ?', (email_id,))
+    cursor.execute('SELECT is_phishing, explanation, body, url, sender, subject FROM emails WHERE id = ?', (email_id,))
     email_data =cursor.fetchone()
 
     #错误处理机制error handling mechanism
@@ -200,7 +200,7 @@ def submit():
     )
     #调用户数据生成基本数据
     explanation_text = email_data['explanation']
-    actual_status = email_data['is_fake']
+    actual_status = email_data['is_phishing']
 
     #判断玩家对错compare user's judgment and truth
     #布尔逻辑比较boolean logic comparison
@@ -225,11 +225,12 @@ def submit():
     session['audit_logs'] = audit_logs
 
     player_name = session.get('player_name', 'Unknown Agent')
-
+    game_mode = session.get('game_mode', 'unknown')
+    
     cursor.execute('''
-        INSERT INTO results (email_id, player_name, choice, is_correct)
-        VALUES (?, ?, ?, ?)
-    ''', (email_id, player_name, player_choice, 1 if judgment_is_correct else 0))
+        INSERT INTO results (email_id, player_name, player_choice, is_correct, game_mode)
+        VALUES (?, ?, ?, ?, ?)
+    ''', (email_id, player_name, player_choice, 1 if judgment_is_correct else 0, game_mode))
     conn.commit()
     conn.close()
 

@@ -17,7 +17,7 @@ print("正在创建emails表...")
 cursor.execute('''
 CREATE TABLE emails (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    is_fake INTEGER NOT NULL,
+    is_phishing INTEGER NOT NULL,
     sender TEXT NOT NULL,
     url TEXT,
     subject TEXT NOT NULL,
@@ -34,8 +34,10 @@ CREATE TABLE results (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     email_id INTEGER NOT NULL,
     player_name TEXT NOT NULL,
-    choice TEXT NOT NULL,
+    player_choice TEXT NOT NULL,
     is_correct INTEGER NOT NULL,
+    game_mode TEXT NOT NULL,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
                
     FOREIGN KEY (email_id) REFERENCES emails (id)
 )
@@ -87,11 +89,11 @@ emails_data = [
 ]
 
 cursor.executemany('''
-INSERT INTO emails (is_fake, sender, url, subject, body, explanation, category)
+INSERT INTO emails (is_phishing, sender, url, subject, body, explanation, category)
 VALUES (?, ?, ?, ?, ?, ?, ?)
 ''', emails_data)
 
 conn.commit()
 conn.close()
 
-print("成功生成数据库V1.7.3")
+print("成功生成数据库V1.7.5")

@@ -10,16 +10,23 @@
     <div class="report-container">
         <h1>Mission Complete</h1>
         <p>Agent: {{ session.get('player_name') }} | Sample Size: {{ sample_size }}</p>
-        <br>
-
-        <div>
-            <h2>Accuracy: {{ accuracy }}%</h2>
-            <p>False Positives (FP): {{ fp_rate }}%</p>
-            <p>False Negatives (FN): {{ fn_rate }}%</p>
+        
+        <div class="stats-grid">
+            <div class="stat-box">
+                <h3>Accuracy</h3>
+                <div class="number">{{ accuracy }}%</div>
+            </div>
+            <div class="stat-box">
+                <h3>False Positives (FP)</h3>
+                <div class="number error-rate">{{ fp_rate }}%</div>
+            </div>
+            <div class="stat-box">
+                <h3>False Negatives (FN)</h3>
+                <div class="number error-rate">{{ fn_rate }}%</div>
+            </div>
         </div>
-        <br><br>
 
-        <div>
+        <div class="action-area">
             <a href="/">
                 <button class="start-btn">Return to Base</button>
             </a>
