@@ -1,5 +1,7 @@
 import sqlite3
+import os
 from flask import Flask, render_template, request, session, redirect, url_for
+from dotenv import load_dotenv
 import re
 import tldextract
 import validators
@@ -8,7 +10,14 @@ import random
 
 app = Flask(__name__)
 app.secret_key = 'dev-secret'
-DATABASE = 'database.db'
+
+#获取当前app.py所在的绝对路径
+BASE_DIR = os.path.abspath(os.path.dirname(__file__))
+#将绝对路径与database.db拼接
+DATABASE = os.path.join(BASE_DIR, 'database.db')
+#强制读取绝对路径下的.env文件
+load_dotenv(os.path.join(BASE_DIR, '.env'))
+
 #检测引擎the detection engine
 def calculate_score(sender, url, subject, body):
     risk_score = 0
@@ -96,13 +105,14 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
-#首页home
+#Home Page & Mode Selection 首页与模式选择
 @app.route("/", methods=['GET', 'POST'])
 def home():
     #POST请求
     if request.method == 'POST':
         player_name = request.form.get('player_name')
-        game_mode = request.form.get('game_mode')
+        raw_mode = request.form.get('game_mode')
+        game_mode = 'training' if raw_mode == 'training' else 'challenge'
 
         session.clear()
         session['player_name'] = player_name
@@ -112,6 +122,7 @@ def home():
 
         conn = get_db_connection()
         cursor = conn.cursor()
+        #随机抽取题目1为钓鱼邮件0为正常邮件
         cursor.execute('SELECT id FROM emails WHERE is_phishing = 1 ORDER BY RANDOM() LIMIT 4')
         phish_ids = [row['id'] for row in cursor.fetchall()]
         cursor.execute('SELECT id FROM emails WHERE is_phishing = 0 ORDER BY RANDOM() LIMIT 1')
@@ -128,7 +139,7 @@ def home():
     #GET请求
     return render_template("home.html")
 
-#开始游玩
+#Game Core Interface & Dealing Logic 游戏核心界面与发牌逻辑
 @app.route("/play")
 def play():
     if 'email_queue' not in session:
@@ -140,7 +151,7 @@ def play():
     current_email_number = session['email_count'] - len(session['email_queue']) + 1
     #有无提示模式
     show_hint = False
-    if session.get('game_mode') == 'hint':
+    if session.get('game_mode') == 'training':
         show_hint = True
 
     conn = get_db_connection()
@@ -164,7 +175,7 @@ def play():
                            step=current_email_number,
                            total=session['email_count'])
 
-#提交处理submit
+#Answer Submission & Validation Engine 答案提交与判题引擎
 @app.route("/submit", methods=['POST'])
 def submit():
     #获取数据
@@ -241,7 +252,7 @@ def submit():
                            logs=system_logs,
                            email=email_data)
 
-#
+#Mission Summary & Statistical Report 任务结算与统计报告
 @app.route("/summarize")
 def summarize():
     #从Session中提取用户的操作记录
@@ -280,6 +291,31 @@ def summarize():
                            fp_rate=fp_rate,
                            fn_rate=fn_rate,
                            audit_logs=audit_logs)
+
+#Admin Dashboard & Data Export 管理员控制台与数据导出
+@app.route("/admin")
+def admin():
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute('''
+        SELECT 
+            results.id,
+            results.created_at,
+            results.player_name,
+            results.game_mode,
+            emails.category,
+            emails.subject,
+            emails.is_phishing,
+            results.player_choice,
+            results.is_correct
+        FROM results
+        JOIN emails ON results.email_id = emails.id
+        ORDER BY results.created_at DESC
+    ''')
+    all_records = cursor.fetchall()
+    conn.close()
+
+    return render_template("admin.html", records=all_records)
 
 if __name__ == "__main__":
     app.run(debug=True)

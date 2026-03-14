@@ -5,30 +5,30 @@
     <title>PhishHunter - Mission Report</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="report-page">
+<body class="base-page report-page">
 
-    <div class="report-container">
-        <h1>Mission Complete</h1>
-        <p>Agent: {{ session.get('player_name') }} | Sample Size: {{ sample_size }}</p>
+    <div class="report-container glass-panel">
+        <h1 class="report-title">Mission Complete</h1>
+        <p class="report-subtitle">Agent: {{ session.get('player_name') }} | Sample Size: {{ sample_size }}</p>
         
-        <div class="stats-grid">
+        <div class="stat-grid">
             <div class="stat-box">
                 <h3>Accuracy</h3>
-                <div class="number">{{ accuracy }}%</div>
+                <div class="stat-box__value">{{ accuracy }}%</div>
             </div>
             <div class="stat-box">
                 <h3>False Positives (FP)</h3>
-                <div class="number error-rate">{{ fp_rate }}%</div>
+                <div class="stat-box__value stat-box__value--error">{{ fp_rate }}%</div>
             </div>
             <div class="stat-box">
                 <h3>False Negatives (FN)</h3>
-                <div class="number error-rate">{{ fn_rate }}%</div>
+                <div class="stat-box__value stat-box__value--error">{{ fn_rate }}%</div>
             </div>
         </div>
 
         <div class="action-area">
             <a href="/">
-                <button class="start-btn">Return to Base</button>
+                <button class="btn-primary">Return to Base</button>
             </a>
         </div>
     </div>

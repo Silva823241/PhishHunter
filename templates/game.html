@@ -5,46 +5,43 @@
     <title>PhishHunter - Active Operation</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="game-page">
+<body class="base-page game-page">
 
-    <div class="game-container">
-        <div class="email-wrapper">
-            <div class="email-header">
-                <h2>Mission: {{ step }} / {{ total }}</h2>
-                <span class="category-tag">{{ email['category'] }}</span>
+    <div class="game-container solid-panel">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <div class="dashboard-status">
+                    <h2>Mission: {{ step }} / {{ total }}</h2>
+                    <span class="badge bg-category badge-truth">{{ email['category'] }}</span>
+                </div>
+            <a href="/" class="btn-abort">Abort Mission</a>
             </div>
-
             <hr class="divider">
-
-            <div class="email-body">
+            <div class="email-content">
                 <h3>{{ email['subject'] }}<h3>
                 <p>sender: {{ email['sender'] }}</p>
                 <p>body: {{ email['body'] }}</p>
 
                 {% if email['url'] %}
-                    <p>Link:<span class="fake-link">{{ email['url'] }}</span></p>
+                    <p>Link:<span>{{ email['url'] }}</span></p>
                 {% endif %}
             </div>
-
             <hr class="divider">
-            
-            <div class="email-actions">
-                <form action="/submit" method="post" class="action-form">
+            <form action="/submit" method="post" class="dashboard-controls">
                     <input type="hidden" name="email_id" value="{{ email['id'] }}">
 
-                    <button type="submit" name="player_choice" value="phish" class="mission-btn phish-btn">
-                        <span class="icon cross-icon"></span>
+                    <button type="submit" name="player_choice" value="phish" class="btn-action action-phish">
+                        <span class="icon icon--cross"></span>
                         Phish
                     </button>
-                    <button type="submit" name="player_choice" value="legit"class="mission-btn legit-btn">
-                        <span class="icon check-icon"></span>
+                    <button type="submit" name="player_choice" value="legit"class="btn-action action-legit">
+                        <span class="icon icon--check"></span>
                         Legit
                     </button>
-                </form>
-            </div>
+            </form>
         </div>
         {% if show_hint %}  
-        <div class="hint-sidebar">
+        <div class="hint-panel">
             <h3>Copilot</h3>
             {% if logs %}
                 <p>The system flagged the following suspicious patterns:</p>
@@ -61,6 +58,7 @@
     
     </div>
     <script src="{{ url_for('static', filename='game.js') }}"></script>
+
 </body>
 
 </html>

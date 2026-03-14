@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PhishHunter - Admin Console</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="base-page admin-page">
+
+    <div class="admin-container solid-panel">
+        <div class="admin-header">
+            <h2>PhishHunter Command Center</h2>
+            <a href="/">
+                <button class="btn-primary">Return to Base</button>
+            </a>
+        </div>
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Timestamp</th>
+                    <th>Agent Name</th>
+                    <th>Mode</th>
+                    <th>Category</th>
+                    <th>Email Subject</th>
+                    <th>Ground Truth</th>
+                    <th>Player Choice</th>
+                    <th>Result / Error Type</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in records %}
+                <tr>
+                    <td>{{ row['id'] }}</td>
+                    <td>{{ row['created_at'] }}</td>
+                    <td><strong>{{ row['player_name'] }}</strong></td>
+                    <td>{{ row['game_mode'] | title }}</td>
+                    <td class="badge bg-category badge-truth">{{ row['category'] }}</span></td>
+                    <td class="text-ellipsis" title="{{ row['subject'] }}">
+                            {{ row['subject'] }}
+                    </td>
+                    <td>
+                        {% if row['is_phishing'] == 1 %}
+                            <span class="badge bg-phish badge-truth">Phishing</span>
+                        {% else %}
+                            <span class="badge bg-legit badge-truth">Legitimate</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row['player_choice'] == 'phish' %}
+                            <span class="badge bg-phish badge-choice">Phish</span>
+                        {% else %}
+                            <span class="badge bg-legit badge-choice">Legit</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if row['is_correct'] %}
+                            <span class="text-success">✔ TP/TN</span>
+                        {% else %}
+                            {% if row['player_choice'] == 'phish' %}
+                                <span class="text-warning">✖ FP</span>
+                            {% else %}
+                                <span class="text-error">✖ FN</span>
+                            {% endif %}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td>
+                        No mission data found. Agents need to complete missions first!
+                    </td>
+                </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+</html>

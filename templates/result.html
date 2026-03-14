@@ -1,19 +1,22 @@
 <!DOCTYPE html>
 <html>
-
 <head>
     <meta charset="UTF-8">
     <title>PhishHunter - Action Review</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
+<body class="base-page result-page">
 
-<body class="result-page">
-    <div class="result-container">
+    <div class="result-container solid-panel">
     
-        <h1>{{ feedback }}</h1>
-        <div class="analysis-box">
-            
-            <h3>PhishHunter Analysis</h3>
+        {% if 'incorrect' in feedback %}
+            <h1 class="result-title feedback-error">✖ {{ feedback }}</h1>
+        {% else %}
+            <h1 class="result-title feedback-correct">✔ {{ feedback }}</h1>
+        {% endif %}
+
+        <div class="analysis-panel">
+            <h2 class="section-title">PhishHunter Analysis</h2>
             <p>System Detected Risk: <strong>{{ score }}</strong> / 100</p>
             {% if logs %}
                 <ul>
@@ -22,37 +25,31 @@
                 {% endfor %}
                 </ul>
             {% else %}
-                    <p>No indicators patterns detected.</p>
+                    <p class="no-risk">No indicators patterns detected.</p>
             {% endif %}
-
         </div>
 
-        <hr>
+        <h2 class="section-title">Expert Explanation:</h2>
+        <p class="expert-text">{{ explanation }}</p>
 
-        <h2>Expert Explanation:</h2>
-        <p>{{ explanation }}</p>
-
-        <details class="review-box">
+        <details class="email-review">
             <summary>Click to Review Original Email</summary>
-
             <div class="email-content">
                 <p><strong>Subject:</strong> {{ email['subject'] }}</p>
                 <p><strong>Sender:</strong> {{ email['sender'] }}</p>
                 <p><strong>Body:</strong> {{ email['body'] }}</p>
                 {% if email['url'] %}
-                    <p><strong>Link:</strong> <span class="fake-link">{{ email['url'] }}</span></p>
+                    <p><strong>Link:</strong> <span>{{ email['url'] }}</span></p>
                 {% endif %}
             </div>
-
         </details>
-        <br> 
+        <div class="action-area">
+            <a href="/play">
+                <button class="btn-primary">Next Email</button>
+            </a>
+        </div>
 
-        <a href="/play">
-            <button class="button">
-                Next Email
-            </button>
-        </a>
-    
     </div>
+
 </body>
 </html>

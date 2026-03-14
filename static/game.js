@@ -2,7 +2,7 @@
 
 document.addEventListener("DOMContentLoaded", function() {
     // 选中所有的提交按钮
-    const missionBtns = document.querySelectorAll('.mission-btn');
+    const missionBtns = document.querySelectorAll('.btn-action');
 
     missionBtns.forEach(btn => {
         btn.addEventListener('click', function(event) {

@@ -6,27 +6,25 @@
     <title>PhishHunter - Mission Briefing</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body class="home-page">
+<body class="base-page home-page">
 
-    <div class="home-container">
-        <h1>PhishHunter</h1>
+    <div class="home-container glass-panel">
+        <h1 class="home-title">PhishHunter</h1>
         
         <form action="/" method="POST">
             
             <input type="text" name="player_name" placeholder="Agent Name" required autocomplete="off">
             
-            <label class="toggle-wrapper">
-                <input type="checkbox" name="game_mode" value="hint" checked>
-                
-                <span class="face-container"><i></i></span>
-
-                <div class="mode-text">
-                    <span class="text-challenge">Challenge Mode</span>
-                    <span class="text-training">Training Mode</span>
+            <label class="mode-toggle">
+                <input type="checkbox" name="game_mode" value="training" checked>
+                <span class="mode-toggle__slider"><i></i></span>
+                <div class="mode-toggle__labels">
+                    <span class="mode-toggle__text--challenge">Challenge Mode</span>
+                    <span class="mode-toggle__text--training">Training Mode</span>
                 </div>
             </label>
 
-            <button type="submit" class="start-btn">Start Mission</button>
+            <button type="submit" class="btn-primary">Start Mission</button>
             
         </form>
 
@@ -34,6 +32,10 @@
             <strong>Privacy & Ethics Notice:</strong> This is an academic project for UWS (COMP10034). 
             Please use a nickname. <strong>Do not</strong> enter any real personal information, passwords, or sensitive data.
         </p>
+
+        <div>
+            <a href="/admin">[ Admin Access ]</a>
+        </div>
     </div>
 
 </body>
