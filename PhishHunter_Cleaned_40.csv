@@ -1,0 +1,628 @@
+sender,subject,body,urls,is_phishing,category,explanation
+"P.Support <infos@2015p.com>","Action Required: Update Your Account Information","Dear Client,
+
+We have noticed that some data from your account information seems inaccurate or unverified. You have to check your information in order to continue using our service smoothly. 
+
+Please check your account information by clicking the secure link below:
+https://www.paypa1-security-update.com/verify
+
+Check My Account | Help | Contact | Fees | Security | Apps | Shop | Ebay | Secure
+
+If you need help or have any questions, call us at 65-6510-4584, 7:00 WIB to 21:00 WIB from Monday to Friday, 8:00 WIB to 17:00 WIB from Saturday to Sunday.
+
+PayPal Secure","https://www.paypa1-security-update.com/verify",1,"Brand Spoof","【专家解析】这是一封典型的品牌仿冒钓鱼邮件。首先，发件人地址 (infos@2015p.com) 与 PayPal 官方毫无关联。其次，邮件使用了制造紧迫感的话术 (Action Required)。最重要的是，正文中的链接使用了域名拼写欺骗 (Typosquatting)，将小写字母 'l' 替换成了数字 '1' (paypa1)，企图窃取您的账号密码。"
+"""Pay.service"" <root@localhost.photogalerie.com>","Notice of changes to the PayPal user agreement","PayPal Secure: Notice of changes to the PayPal user agreement.
+
+Dear Customer,
+
+Log in to your PayPall account as soon as possible. We have recently encountered a problem in your account. Please confirm the details you provided when you created your PayPal account to make sure you're the account holder. 
+
+Click the Activation link below and follow the instructions:
+http://www.secure-activation-paypall.com/login
+
+! [Notice] : If this email was sent to you in Junk or Spam folder, Don't consider it as spam. This folder was mistakenly marked as spam by our new security update. Thanks.
+
+ACTIVATE ACCOUNT 
+
+Get more out of your account. Now is the time to make your PayPal account even more useful:
+- Account Overview: Get up-to-date information about your payments.
+- Add or withdraw money from your PayPal account.
+- See a detailed transaction history.
+
+Yours sincerely,
+PayPal","http://www.secure-activation-paypall.com/login",1,"Brand Spoof","【专家解析】这是一封充满低级错误但极其典型的钓鱼邮件。首先，发件人地址(root@localhost...)完全暴露了它是从某台被黑客控制的服务器自动发出的。其次，正文中出现了明显的拼写错误（'PayPall'）。最可笑也是最致命的破绽是，骗子在邮件里欲盖弥彰地解释'如果这封信在垃圾箱里，请不要把它当垃圾邮件'——真正的官方机构绝对不会写这种话。"
+"PayPal <no.reply@id.payment.com>","You sent a payment of 50.00 GBP to Skype (support@skype.com)","Transaction ID: 9QE5ORC62495K44H
+Date: 20 Nov 2015
+
+You sent a payment of 30.00 GBP to Skype (support@skype.com).
+It may take a few moments for this transaction to appear in your account.
+
+Merchant: Skype Inc (support@skype.com)
+Instructions to merchant: You haven't entered any instructions.
+Shipping address - Unconfirmed: United Kingdom Online Service
+
+Description: Online Number, 3 month subscription
+Unit price: 30.00 GBP
+Qty: 1
+Total: 30.00 GBP
+
+If you haven't authorized this charge, please cancel the payment immediately by clicking the secure link below:
+http://www.paypal-dispute-resolution.net/cancel-transaction","http://www.paypal-dispute-resolution.net/cancel-transaction",1,"Brand Spoof","【专家解析】这是一封利用‘假收据’制造恐慌的典型钓鱼邮件（Fake Invoice Scam）。受害者看到未授权扣款后，很容易因焦急而盲目点击链接。这封邮件有三个致命破绽：1. 发件人邮箱是 id.payment.com 而不是 PayPal 官方域名；2. 邮件主题金额 (50 GBP) 和正文金额 (30 GBP) 不一致，这是黑客自动发信模板出错导致的；3. 所谓的取消链接指向了一个伪造的外部域名 paypal-dispute-resolution.net。"
+"Support@PayPaL <AdminPay@gmail.com>","Fwd:Account Alert !","PayPal Secure: View Online
+
+Hello PayPal customer,
+Your PayPal Account Will Be Closed in 24 Hours.
+
+We are sorry to inform you that you can not access all your paypal advantages like sending money and purchasing, due to account limitation.
+
+Why my account is limited?
+Because we think that your account is in danger from stealing and unauthorized uses.
+
+What can I do to resolve the problem?
+You have to confirm all your account details on our secure server by click the link below or (copy & past) the link into your browser and following all the steps:
+http://www.paypal-verification-update.info/login-step1
+
+If The Link Don't Work On Gmail Please CLick On (""Non-Spam"" & ""The Show Images Noted Below"" [Afficher les images ci-dessous]) due to our new security update. Thanks.
+
+Confirm Your Information
+Help | Contact | Security","http://www.paypal-verification-update.info/login-step1",1,"Brand Spoof","【专家解析】这是一封非常粗糙但极具代表性的钓鱼邮件。破绽极多：1. 发件人使用了免费的 @gmail.com 邮箱，官方绝对不会用 Gmail 发信；2. 邮件主题竟然带有 'Fwd:'（转发），官方通知绝不会是转发的；3. 正文存在大量的语法错误（如 copy & past）；4. 最滑稽的是，骗子竟然在邮件里教受害者如何在 Gmail 里点击“非垃圾邮件”（甚至带了一句法语），这完全暴露出这是一封被反垃圾系统拦截的黑客群发邮件。"
+"PayPal <unundercutspamentspal@hotmail.com >","You sent a payment of $185.00 USD to PayPal Inc (dgsEbayCA@paypal.com).","PayPal secure
+
+Dear Costumer,
+
+You sent a payment of $185.00 USD to PayPal Inc (dgsEbayCA@paypal.com). This charge will appear on your credit card statement.
+
+Issues with this transaction?
+If you belive this is an error please follow the link below to login to your paypal account. On the next page, please complete the required details, then press the 'Cancel Payment' button to confirm. Your payment will be cancelled and the funds returned to your PayPal account.
+
+Cancel Payment:
+http://www.paypal.com.cancel-transaction.net/resolution-center
+
+Shop with confidence: We keep your financial information secure.
+Transactions monitored 24/7: Our fraud specialists help protect your account.
+
+--------------------------------------------------
+Description: OFFICIEL SAMSUNG GEAR VR OCULUS RÉALITÉ VIRTUELLE ÉCOUTEUR NOTE 5 S6 S6 S7 EDGE
+Unit price: $185.00 USD
+Qty: 1
+Amount: $185.00 USD
+Insurance: ----
+Total: $152.00 USD
+--------------------------------------------------
+
+Receipt No: 016-409624-608
+Please keep this receipt number for future reference. You'll need it if you contact customer service at Ebay or PayPal.
+
+Invoice ID: 8904725
+Sincerely,
+PayPal","http://www.paypal.com.cancel-transaction.net/resolution-center",1,"Brand Spoof","【专家解析】这是一封非常典型的“假收据”钓鱼邮件，破绽百出。1. 极度可疑的发件人地址（使用 Hotmail 免费邮箱）。2. 正文中存在拼写错误（将 Customer 拼成 Costumer，believe 拼成 belive）。3. 荒谬的数学错误（单价185美元，总价却变成了152美元）。4. 链接使用了高级的“子域名欺骗”手法：虽然链接里有 paypal.com，但它真正的主域名其实是 cancel-transaction.net。"
+"Server paypal <no-reblay@support.com>","check account","PayPal Secure
+
+Dear Client,
+
+We have noticed that some data from your account information seems inaccurate or unverified. You have to check your information in order to continue using our service smoothly.
+
+Please check your account information by clicking the link below:
+http://www.paypal-update-account-info.com/verify?email=jose@monkey.org
+
+------------------------------------------------
+Account Details:
+Email address: jose@monkey.org
+Statement Date: 25-07-2016
+------------------------------------------------
+
+Check My Account | Help | Contact | Fees | Security | Apps | Shop | Ebay | Secure
+
+If you need help or have any questions, call us at 65-6510-4584, 7:00 WIB to 21:00 WIB from Monday to Friday, 8:00 WIB to 17:00 WIB from Saturday to Sunday.","http://www.paypal-update-account-info.com/verify?email=jose@monkey.org",1,"Brand Spoof","【专家解析】这封钓鱼邮件的伪装极其拙劣。首先，发件人邮箱存在可笑的拼写错误 'no-reblay'（应为 no-reply）。其次，邮件主题全小写且极不正式 ('check account')。官方邮件通常会称呼您的全名，而不是泛泛的 'Dear Client'。此外，客服工作时间使用了 WIB（印尼西部时间），对于 PayPal 来说极不寻常。最危险的是它的链接，虽然包含 paypal，但实际主域名是虚假的 paypal-update-account-info.com。"
+"Team support <notifcation@support.com>","notifcation@support.com","PayPal Secure
+
+Dear Client,
+
+It looks like someone else may have access to your account. So we've temporaily locked it to keep your personal informations in safe.
+
+To unlock your account, you may need pass a secourity check to confirm that you're the ccount belongs to you/to confirm that you're the account holder.
+
+Note that attempting to access someone else's is a violation of paypal's terms. it may also be illegal. You can restore your account by clicking on the link below :
+
+http://www.paypal-security-unlock-account.com/auth
+
+--------------------------------------------------
+Help | Contact | Fees | Security | Apps | Shop | Ebay | Secure
+
+If you need help or have any questions, call us at 65-6510-4584, 7:00 WIB to 21:00 WIB from Monday to Friday, 8:00 WIB to 17:00 WIB from Saturday to Sunday.","http://www.paypal-security-unlock-account.com/auth",1,"Brand Spoof","【专家解析】这封钓鱼邮件简直是“灾难现场”，充满了极度低级的错误。1. 发件人邮箱和主题里的 'notification' 都被错误拼写成了 'notifcation'。2. 正文里的 temporaily, informations, secourity 全是错别字。3. 最滑稽的是 'the ccount belongs to you/to confirm that...'，这明显是黑客在套用钓鱼模板时，忘记删掉备选句子导致的复制粘贴事故。4. 链接虽然有 paypal 字眼，但使用的是虚假的长域名。"
+"""Navy Federal Credit Union"" <navyfcui@sccu4u.com>","Your NFCU Account has been Limited","Dear NFCU Member,
+
+We are contacting you to remind you that our Account Review Team identified that your account has been limited. 
+
+In accordance with NFCU Online Banking User Agreement and to ensure that your account has not been accessed from fraudulent locations, access to your account has been limited. Your account access will remain limited until this issue has been resolved. 
+
+Please log in your account by clicking on the secure link below:
+http://www.navyfederal-online-banking-update.com/activate
+
+[ ACTIVATE YOUR ACCOUNT ]
+
+Thank you for being one of our Members.
+Best Regards,
+NAVY FEDERAL CREDIT UNION","http://www.navyfederal-online-banking-update.com/activate",1,"Brand Spoof","【专家解析】这是一封典型的银行账户钓鱼邮件。首先，最大的破绽在发件人地址：真正的海军联邦信用合作社绝不会使用 '@sccu4u.com' 这种奇怪的域名。其次，邮件使用了非常泛泛的称呼 'Dear NFCU Member'，而不是您的真实姓名。最后，正文中的链接虽然看起来很长很专业，但实际上是一个虚假的仿冒域名，目的就是制造恐慌并窃取您的银行账号密码。",
+"""Al Attiyah Group LLC""<postmaster@ict-kontum.gov.vn>","Re:Re:New Order","Hello
+
+how are you today,
+
+Please find attached signed New Order for supply ,kindly reconfrim you bank account details for it have appear 2 times in the PROFOMA.
+
+I await your acknowledgment and further instructions.
+Thanks for your understanding.
+Best Regards,
+
+N. Abu-Mahmoud
+Purchase Executive.
+
+Al Attiyah Group Holding
+Tel: +974 44119116
+Fax: +974 44119117
+Mobile:+974 55841836
+P. O Box: 45444 Doha-Qatar","",1,"Social Engineering / BEC","【专家解析】这是一封非常高级的纯文本钓鱼邮件！它最大的陷阱在于没有包含任何恶意链接，容易让人放松警惕。它的真实目的是通过社会工程学，骗您直接回复并提供银行账户信息。破绽在于：1. 发件人声称是卡塔尔公司，但邮箱域名却是越南政府的 (.gov.vn)。2. 邮件中存在明显的语法和拼写错误（如 reconfrim）。记住：不带链接的邮件不一定安全！"
+"""Bank of America""<Np@niper.ac.in>","Your Account Has Been Limited","Dear Valued Member,
+
+We noticed invalid login attempts into you account online from an unknown IP address . Due to this, we have temporarily suspended your account.
+
+We need you to update your account information for your online banking to be re-activated please update your billing information today by clicking the secure link below:
+http://www.bankofamerica.com.secure-update-login.net/auth
+
+After a few clicks, just verify the information you entered is correct.
+
+Sincerely,
+BOA Member Services Team
+
+P.S. The link in this message will be expire within 24 Hours . You have to update your payment information.
+
+2015 BOA LLC. All Rights Reserved.","http://www.bankofamerica.com.secure-update-login.net/auth",1,"Brand Spoof","【专家解析】这是一封伪装成美国银行 (Bank of America) 的经典钓鱼邮件。破绽极其明显：1. 发件人邮箱后缀是 '.ac.in'（印度学术机构），与美国银行毫无关联。2. 称呼使用了泛泛的 'Dear Valued Member' 而不是您的真实姓名。3. 正文存在明显的语法错误（如 'into you account', 'will be expire'）。4. 链接使用了“子域名欺骗”手法，看起来以 bankofamerica.com 开头，但真正的主域名其实是 'secure-update-login.net'。"
+"""Capital One 360"" <terms@capitalone.com>","Account Verification","CAPITAL ONE 360 NOTICED SUSPICIOUS ACTIVITY
+
+A several attempt to Login to your Capital One 360 Bank online Account Access using an unauthorized application was noticed. 
+
+If this was not you, use the link below to activate your log in information to prevent your Capital One 360 Bank Online Account Access from being suspended:
+http://www.capitalone360.com.secure-login-attempt.info/verify
+
+Thank you for your attention to this matter. We value your membership.
+Capital One 360 Bank","http://www.capitalone360.com.secure-login-attempt.info/verify",1,"Brand Spoof","【专家解析】这是一封伪装成 Capital One 银行的钓鱼邮件。破绽非常明显：1. 邮件开篇就存在极其低级的语法错误 ('A several attempt')，官方公文绝不会犯这种错误。2. 邮件没有使用您的真实姓名，缺乏个性化。3. 提供的链接是一个经典的“子域名欺骗”，主域名其实是 'secure-login-attempt.info'，而不是 capitalone360.com。"
+"UBA PLC <talktojonathan@yahoo.co.uk>","ATM De-activation","Debit Card Suspension Alert. 
+
+Dear Esteemed Customer, 
+
+This to inform you that your UBA card is not properly Integrated with your Bank Verification Number on our Platform. 
+
+Please Folow the link Below to rectify to avoid Account Deactivation:
+http://www.uba-bank-verification.net/bvn-update
+
+For more information, kindly visit any of UBA branches or contact our 24/7 Customer Interactive Center. Failure to comply will lead to atm and internet banking channel disabled and your remote access will be blocked within 48 hours. 
+
+Thank You for choosing Uba Group. 
+Terms & Conditions / Privacy Policy 
+Global Settings / 2015. All Rights Reserved.","http://www.uba-bank-verification.net/bvn-update",1,"Brand Spoof","【专家解析】这是一封充满笑料但十分危险的钓鱼邮件。最大的破绽在于发件人：堂堂跨国银行，竟然使用了一个名为 'talktojonathan' 的免费雅虎邮箱 (@yahoo.co.uk) 发送官方通知！其次，正文中存在拼写错误（将 Follow 拼成 Folow）。最后，它使用了典型的“48小时内封号”的最后通牒来制造恐慌。"
+"RBC Royal Bank <updatecenter@rbc.com>","Sign-In Protection Alert","Sign-In Protection Alert
+
+An attempt to access Online Banking was denied on:
+Sunday, 17 January 2016 at 06:18 EDT
+
+Access was denied for one of two reasons: 
+- Incorrect attempts to access and Login failures. 
+- Signing on from a different location or device different from your location and your IP address. 
+
+If you remember trying to access Online Banking on the above date and time, please select the secure link below to verify:
+[ That was me ] -> http://www.rbc-royal-bank.com.login-auth.net/security-alert
+
+If you do not remember trying to access Online Banking on the above date and time, please select the link below to report fraud:
+[ That was NOT me ] -> http://www.rbc-royal-bank.com.login-auth.net/security-alert
+
+You will then be prompted to safeguards your account. 
+Royal Bank of Canada Website, 1995-2016","http://www.rbc-royal-bank.com.login-auth.net/security-alert",1,"Brand Spoof","【专家解析】这是一种非常狡猾的心理学钓鱼手法。骗子故意提供了两个选项（“是我登录的”和“不是我登录的”），让受害者误以为这是一个真实的双向验证系统。但实际上，无论你点击哪一个选项，背后的链接都指向同一个虚假的仿冒域名 (login-auth.net)。此外，邮件末尾也存在语法错误 ('prompted to safeguards')。"
+"""Chase Bank""<belgrade@xmail.net>","Your Online Banking Passcode Was Reset / kindly fill in all required fields","Dear Customer,
+ 
+Your Online Banking Passcode was reset. We're letting you know your Online Banking Passcode was reset on 20/1/2016. 
+ 
+This alert relates to your Online Banking profile. You can sign in to Online to verify your account by clicking the link below for verification purpose only. 
+ 
+[ Confirm your information ]
+ 
+Link not working? Copy and paste the one below into your browser: 
+http://boyterstudio.com/chase/chase2015/home/index.html
+ 
+This is a service email from Chase Bank and Co. Please note that you may receive service emails in accordance with your Chase Banks service agreements, whether or not you elect to receive promotional email. 
+ 
+Chase.com l Privacy, Security & Fraud 
+Please don't reply directly to this automatically generated email message. 
+2016 Chase and Co. All rights reserved","http://boyterstudio.com/chase/chase2015/home/index.html",1,"Brand Spoof","【专家解析】这封钓鱼邮件暴露了黑客的真实操作手法。首先，发件人使用了毫无关联的 '@xmail.net'。最致命的破绽是邮件中直接暴露的真实链接：大通银行 (Chase) 绝对不会要求用户访问一个名为 'boyterstudio.com' 的奇怪网站。这通常是因为黑客攻破了某个无辜的第三方网站，并利用它来托管虚假的银行登录页面。"
+"""eBucks""<noreply@ebucks.co.za>","eBucks Wallet Statement","eBucks Rewards
+
+Attached to this e-mail is your eBuck statement. You are qualified to receive eBucks Rewards wallet on your transactions at participating Store. 
+
+Location: FNB Value 
+Reward: 30,000 eB Bonus 
+Code: 20160106eB30000 
+
+Download your eBucks wallet statement and request instant reward payment securely via the link below:
+http://www.ebucks-rewards-portal.com/download/statement.pdf.exe
+
+Any request by you to add to, delete or change the e-mail address/es, must be in writing and will be processed within two (2) business days of receipt of your instruction. If you do not wish to receive your statement by e-mail, you must advise us in writing and we will effect the change within thirty (30) days of receipt of your instruction. 
+
+For queries, please call us on 087 575 9404 or email info@fnb.co.za.
+First National Bank, a division of FirstRand Bank Limited. Reg No. 1929/001225/06.","http://www.ebucks-rewards-portal.com/download/statement.pdf.exe",1,"Malware","【专家解析】这是一封经典的以“天降横财”为诱饵的恶意邮件。它宣称您获得了 3万 积分，并诱导您下载账单。请仔细查看下载链接的末尾：它以 '.pdf.exe' 结尾。这是黑客常用的“双扩展名”欺骗手法，让受害者以为自己下载的是 PDF 文件，但实际上运行的是一个具有破坏性的 .exe 可执行病毒程序。"
+"""USAA"" <codewizard@approject.com>","Your USAA Checking/Savings Account Urgent Protection Alert","To ensure delivery to your inbox, please add USAA.Web.Services@customermail.usaa.com to your address book.
+USAA will never ask for sensitive personal information, such as a Social Security number, PIN, password or an account number in an e-mail. 
+
+Sign In Protection Alert 
+View Accounts | Privacy Promise | Contact Us 
+USAA SECURITY ZONE SECURITY TEAM 
+ 
+Dear USAA Customer,
+Our record shows that on Wednesday, O2 Feb 2016 at 07:07:36 EDT you accessed usaa.com and Access was denied for one or two reasons: 
+* Personal Verification Question did not match our records 
+* Personal Verification Answer was not provided 
+
+If you did not attempt to access Online Banking on the date and time listed above, or not remember doing so, please select the link below to verify your identity:
+http://www.usaa.com.fraud-alert-verify.net/login
+
+[ That Was Not Me ]
+
+We have a firm reason to believe there might have been a security breach related to your account. Thank you for your continued trust in USAA.
+
+USAA means United Services Automobile Association and its insurance, banking and investment affiliates. 109840-0913","http://www.usaa.com.fraud-alert-verify.net/login",1,"Brand Spoof","【专家解析】这封邮件充满了矛盾。首先，发件人使用了毫无关联的 '@approject.com'。其次，邮件开头声称“绝不会索要个人信息”，但紧接着就以“账号被拒绝访问”为由制造恐慌。最危险的是它的链接，虽然开头有 usaa.com，但它实际上是一个名为 'fraud-alert-verify.net' 的虚假子域名。"
+"""Chase"" <chase@ee.duke.edu>","Fix The Error On Your Account.","Dear Customer,
+
+You have a pending payment slated on your account. This transaction cannot be completed due to errors present in your account. 
+
+You are required to click on the Log On link below to fix this problem immediately. 
+
+http://www.chase-retail-banking.com/fix-error
+
+Regards,
+Managing Director of Digital Retail Banking
+Chase Bank","http://www.chase-retail-banking.com/fix-error",1,"Brand Spoof","【专家解析】极其拙劣的银行仿冒邮件。第一，大通银行 (Chase) 绝对不会使用杜克大学 (@ee.duke.edu) 的邮箱发送业务邮件，这通常意味着该发件邮箱已被黑客盗用。第二，使用了极其强烈的紧迫感词汇 ('immediately')。第三，落款竟然是“数字零售银行董事总经理”，这种级别的高管绝不会亲自给客户发送账户报错邮件。"
+"""Notification suspension"" <noreply@tele.fi>","jose@monkey.org Notification for suspension","Hello jose@monkey.org, 
+
+Password confirmation is required to authenticate ownership on [jose@monkey.org] mail server and retrieve pending incoming mails and save your new configuration settings.
+
+Please CLICK HERE for confirmation to avoid mail malfunction:
+http://mail-server-config.update-quota.info/auth
+
+Regards,
+Mail Server Administrator","http://mail-server-config.update-quota.info/auth",1,"Brand Spoof","【专家解析】这是一封典型的“IT部门/邮箱扩容”钓鱼邮件。发件人使用了芬兰的电信域名 (@tele.fi)，却声称是您的邮件服务器管理员。黑客利用了人们害怕“漏收邮件 (retrieve pending incoming mails)”的心理，试图诱导您点击伪造的链接输入邮箱密码。"
+monkey.org Mailserver || Adminstrator-Update || Server.Inc.Service.Secured.Update.Org.Inc-Inc.com Routine-Check No-Reply-Update-Services monkey.org <tsigarideselectrical@cytanet.com.cy>,⚠️ YOUR MAILBOX MEMORY IS ALMOST FULL: Message Delivery Failed - Returning Message To <jose@monkey.org>,"Mail Quota: (98% Full)    Attention:  jose@monkey.org FINAL WARNING ;                                                                Your e-Mail Storage has Exceeded 99% and Few Messages are Pending, Your Sent Mails Failed Delivery and returned To  monkey.org server,Follow below steps to increase Storage to  Extra 25GB free! CLICK HERE TO INCREASE STORAGE AND RECEIVE ALL PENDING MESSAGES TO INBOX Do Not Ignore this Notice;  ( jose )Delete all Unwanted Mails in Your Spam and Trash folders .Source :  Email Administrator Web Admin (C) 2021 monkey.org  .",1,1,Brand Spoof,
+"Demba Gaye <dgaye02@yahoo.co.uk>","INVESTMENT PARTNERSHIP","Mr. Demba Gaye
+Villa 139 Sicap
+Diuppel Dakar
+Senegal.
+BP 234 Liberte Dakar.
+
+Attn: CEO
+Re: Investment Partnership
+
+It is a delight to have your esteemed contact, hence my pleasure to inform you that I am Demba Gaye, 61yrs old Senegalese and presently due for retirement as a revenue director in a government parastal here in Senegal.
+
+The object of this introduction is to seek your interest in an investment partnership that will effectively utilise your wealth of experience in business and my provision of the needed investment capital. I have a good sum ready for this project and will provide you with relevant details upon your consent.
+
+Ensure that you include your direct access telephone and fax numbers for further communication.
+
+My warm regards to you and your family.
+Mr. Demba Gaye.","",1,"Social Engineering","【专家解析】这是一封最经典的“419 尼日利亚预付款诈骗”（Advance Fee Fraud）。邮件中没有任何恶意链接，而是通过长篇大论的故事（即将退休的高管、巨额资金）来骗取您的同情和贪欲。黑客的目的是诱导您回复邮件并提供私人电话。一旦取得联系，他们就会以“疏通费、手续费”为由骗取您的钱财。"
+"""Mr, Larry Willison Udo"" <larry001udo@yahoo.co.uk>","From ,Mr, Larry Willison Udo","GOODAY.
+
+I would like to apply through this medium for your co-operation and to secure an opportunity to invest and do joint business with you in your country.
+I have a substantial capital I honourably intend to invest in your country into a very lucrative business venture of which you are to advise and execute the said venture over there for the mutual benefits of both of us.
+
+Your able co-operation is to become my business partner in your country and create ideas on how money will be invested, properly managed and the type of investment after the money is transferred to your custody with your help and assistance.
+
+Meanwhile, on indication of your willingness to handle this transaction sincerely by protecting our interests and upon your acceptance of this proposal, I would furnish you with the full detailed information.
+
+If this proposal is acceptable by you, please do not make undue advantage of the trust I bestow on you, and your urgent reply is highly needed today, for more detailed informations and oral talks.
+
+Best regards, and have a great day.
+
+Yours Faithfully,
+Mr, Larry Willison Udo.","",1,"Social Engineering","【专家解析】与典型的“尼日利亚王子”骗局如出一辙。诈骗者使用免费的雅虎邮箱 (@yahoo.co.uk)，以“数额巨大的海外资金需要您帮忙投资”为诱饵。请注意文中极具欺骗性的用词（'trust I bestow on you'）。面对这种没有任何具体业务背景的巨额商业邀请，直接忽略是唯一的正确做法。"
+"Charles Taylor <charlestayloraap@iqsecure.com>","Confidential letter from charles taylor /Response","CONFIDENTIAL LETTER
+
+DEAR SIR/MADAM
+
+MY NAME IS CHARLES TAYLOR. I AM THE FORMER PRESIDENT OF LIBERIA. I WAS FORCED TO RESIGN AS THE PRESIDENT OF LIBERIA IN WEST-AFRICA BY THE UNITED NATIONS / INTERNATIONAL COMMUNITIES WHICH WAS SPEARHEADED BY THE AMERICAN PRESIDENT, MR. GEORGE BUSH.
+
+PRESENTLY I AM IN EXILE IN CALABAR - NIGERIA WHERE I AM STAYING UNDER CLOSE WATCH BY THE NIGERIAN GOVERNMENT WHO KINDLY OFFERED ME ASYLUM.
+
+I NEED TO TRANSFER WHAT I CALL, MY FUTURE HOPE, THE SUM OF FIFTY TWO MILLION DOLLARS [USD 52,000,000.00] WHICH IS WITH A SECURITY/FINANCE COMPANY INTO YOUR ACCOUNT OR ANY THAT YOU CAN GET FOR ME.
+
+I AM BEING MONITORED AND MY COMMUNICATION AND MOVEMENTS ARE UNDER STRICT SURVEILLANCE. THEREFORE I WILL REFER YOU TO MY ATTORNEY, (BARRISTER A.B MAHMOUD, SAN) MY LAWYER WHO IS ALSO MY CLOSE CONFIDANT WOULD BE ABLE TO ESTABLISH AN INVESTMENT WITH YOUR ASSISTANCE ON MY BEHALF. 
+
+YOU CAN GO THROUGH THIS WEBSITE TO SEE MY REAL DETAILS:
+http://www.pbs.org/newshour/bb/africa/liberia/taylor-bio.html
+
+THIS IS TO ENSURE MAXIMUM CONFIDENTIALITY AND SECRECY. PLEASE I AM PROMISING TO SHARE THE FUNDS 50/50 IF YOU CAN QUITELY GET THIS FUND OUT INTO YOUR ACCOUNT.
+
+I WAIT PATIENTLY FOR YOUR RESPONSE.
+YOURS TRULY.
+
+CHARLES TAYLOR.
+EX-PRESIDENT OF LIBERIA","http://www.pbs.org/newshour/bb/africa/liberia/taylor-bio.html",1,"Social Engineering","【专家解析】这是一封非常经典的“全大写”社会工程学诈骗邮件。诈骗者不仅通篇使用大写字母（试图伪造官方电报的紧迫感），还冒充历史上的真实政治人物（利比里亚前总统）。最狡猾的是，它提供了一个完全真实、安全的 PBS 新闻网站链接来博取您的信任。在网络安全中，我们必须记住：邮件中包含合法的链接，并不代表发件人的意图是合法的！"
+"MRS MUDIWA ZUKA <zuka2004@netscape.net>","MRS MUDIWA ZUKA","DEAR SIR.
+
+I AM 25 YEARS AND I AM LOOKING FOR INVESTMENT OPPORTUNITY.
+I INTENDED TO INVEST THE SUM OF TWENTY MILLION UNITED STATES DOLLARS INHERITED BY MY LATE FATHER. 
+
+I AM FROM ZIMBABWE. BUT I AM LIVING IN THE NETHERLANDS (EUROPE) AT THE MOMENT. 
+
+FOR MORE INFORMATION REACH ME THROUGH THE EMAIL: zuka2004@excite.com 
+ 
+BEST REGARDS,
+MRS MUDIWA ZUKA","",1,"Social Engineering","【专家解析】典型的 419 预付款诈骗。有两个明显的危险信号：1. 邮件通篇使用大写字母，这在正规商业沟通中是极其不专业的。2. '回复地址不匹配'（Reply-to Mismatch）：发件人使用了 netscape.net 邮箱发送邮件，却在正文中要求您回复到另一个 excite.com 邮箱。骗子经常使用被盗的邮箱发信，然后将回复引流到他们自己控制的匿名邮箱。"
+"JOSEPH hOPONU <hoponuj101@yahoo.co.jp>","BUSINESS INVESTMENT/PARTNERSHIP PROPOSAL","新しいメールアドレスをお知らせします新しいメールアドレス： hoponuj101@yahoo.co.jp
+
+Good Afternoon,
+
+I am Mr. Joseph Hoponu, a business magnate. I have some amount in excess of $4.3m for investment purposes. I am seeking a foreign partner to partner me in a business relationship. 
+
+Please get back to me for further details if you are interested.
+
+Best Regards,
+Joseph Hoponu","",1,"Social Engineering","【专家解析】这封邮件完美展示了“被妥协账户（Compromised Account）”的特征。发件人自称是进行数百万美元投资的商业大亨，但却使用了一个带有日本后缀的免费雅虎邮箱 (@yahoo.co.jp)，且邮件开头甚至残留了日文的自动回复设置。这说明该邮箱极有可能已经被黑客盗取，沦为发送诈骗邮件的工具。"
+"Gary William <stella.sigcau4@virgilio.it>","FROM: Mr.Gary William","Dear Friend,
+ 
+Let me start by introducing myself. I am Gary William, the chief Auditor of Bank Of Scotland. I have an obscured business suggestion for you. One of our accounts with a holding balance of Money Valued GBP £35,000,000.00 (Thirty Five Million Pounds only) has been dormant and has not been operated for the past six years. 
+ 
+From my investigations and confirmations, the owner of this account Mr. Andreas Schranner a citizen of Germany who perished in a plane crash [Concorde Air Flight AF4590] with the whole passengers aboard on 31 July 2000. 
+
+For your perusal you can view this web site:
+http://news.bbc.co.uk/1/hi/world/europe/859479.stm 
+
+Since then nobody has done anything as regards the claiming of this money because he has no family members who are aware of the existence of the account nor the funds. Also Information from the National Immigration stated that he was also single on entry into Scotland. I have secretly discussed this matter with some of the bank officials and we agreed to find a reliable foreign partner to deal with.
+ 
+This transaction is totally risk and trouble free as the fund is legitimate and does not originate from drugs, money laundering, terrorism or any other illegal act. The sharing of the fund between us, is as follows; 40% of the total sum will go to you for your effort and commitment to the success of this transaction. 60% for me and my colleagues. 
+ 
+Telephone: +447024079712
+Gary William","http://news.bbc.co.uk/1/hi/world/europe/859479.stm",1,"Social Engineering","【专家解析】极其经典的“无主巨款”诈骗。发件人自称是苏格兰银行的高管，但发件邮箱却是一个意大利的免费邮箱 (@virgilio.it)。骗子非常狡猾地利用了真实的“2000年法国协和客机空难”新闻（附带真实的 BBC 链接）来增加故事的可信度。永远记住：天上不会掉馅饼，真正的银行高管绝不会用私人邮件邀请陌生人瓜分千万英镑。"
+"MR. JOHN FISHER <darekking2007@yahoo.co.uk>","GREETINGS","Fidelity Investments International United Kingdom.
+-------------------------------------------------------------------------
+
+I am Mr. John Fisher, The Fund Manager of Fidelity Investment International. The World Largest Fund Management Company with over £1.2 Trillion Capital Investment Fund.
+
+Neverthless, as The Fidelity Fund Manager, I handle all our Investor's Direct Capital Funds and secretly extracted 1.2% Excess Maximum Return Capital Profit (EMRCP) per annum on each of the Investor's Marginal Capital Fund. As an expert, I have made over £45, 745, 000, 00 from the Investor's EMRCP and hereby looking for someone to trust who will stand as an Investor to receive the fund as Annual Investment Proceeds from Fidelity Marginal Capital Fund.
+
+All confirmable documents to back up the claims will be made available to you prior to your acceptance. Meanwhile, I have worked out the modalities and technincalities whereby the funds can be claimed in any of our 6 Clearing Houses without any hitches.
+
+Our sharing ratio will be 50-50. If you are interested, you should send your direct email contact so we could discuss more on the deal as regard the transaction. 
+
+N:B; Do not contact my office number or email for any reason, mainly for security purposes, all correspondence must be through this private box: johnyfisher2007@yahoo.es
+
+Sincerely,
+Mr. John Fisher.","",1,"Social Engineering","【专家解析】这封邮件充满了矛盾和荒谬之处。1. 宣称是富达投资 (Fidelity) 的基金经理，却使用 @yahoo.co.uk 发信。2. 正文要求受害者回复到另一个西班牙雅虎邮箱 (@yahoo.es)。3. 骗子在编造巨款金额时，连基本的数字逗号分隔符都写错了（£45, 745, 000, 00）。这种以“私吞公司利润”为诱饵的信件，最终目的都是骗取您预先支付所谓的“打点费”或“手续费”。"
+"FROM DR.ATEEQ RAHMAN KHAN <rahman268@z6.com>","URGENT BUSINESS PROPOSAL","DEAR FRIEND
+
+WITH DUE RESPECT I WOULD LIKE TO DISCLOSE A MUTUAL TRANSACTION WITH YOU. I AM DR.ATEEQ RAHMAN KHAN THE MANAGER OF INTERNATIONAL DIPLOMATIC CARGO SERVICES.
+
+WE HAVE A CONSIGNMENT VALUED AT $35,000,000.00 USD (THIRTY FIVE MILLION UNITED STATE DOLLAS) IN OUR CUSTODY WHICH WAS DEPOSITED BY ONE OF OUR CUSTOMER FROM FRANCE. NOW IN OUR COMPUTER SYSTEM, IT RECORD THAT THE BENEFICIARY OF THE DEPOSITED CONSIGNMENT IS DEAD. THE MAN DIED ON AIR CRASH EARLY JUNE 2001. UNTIL DATE WE HAVE NOT RECEIVE ANY SIGNAL FROM HIS RELATIVES FOR THE CLAIMING OF THE DEPOSITED CONSIGNMENT. 
+
+NOW I WANT YOUR COPERATION TO MOVE OUT THIS CONSIGNMENT TO YOUR DESTINATION. AS THE MANAGER OF THE COMPANY, I WOULD TAKE ALL MEASURES AT LARGE TO MAKE SURE THE CONSIGNMENT WILL BE SHIFTED TO YOUR DIRECTION. 
+
+HOWEVER, AS SOON AS I RECEIVE YOUR FAVOURABLE RESPOND THEN I WILL UPDATE YOU ON THE MAPPED OUT PROCEDURES TOWARDS THE SUCCESSFULL OF MOVING OUT THIS CONSIGNMENT TO YOUR DESTINATION.
+
+AT THIS ENDS, I WOULD APPRECIATE YOU KEEP THIS TRUST AT ALMOST CONFIDENTIALITY BECAUSE OF MY POSITION. IAM LOOKING FORWARD FOR YOUR KINDLY RESPONSE.
+
+REGARDS,
+DR.ATEEQ RAHMAN KHAN","",1,"Social Engineering","【专家解析】这是一封极其经典的“尼日利亚预付款诈骗（419 Scam）”。破绽极多：1. 通篇使用全大写字母（ALL CAPS），试图制造虚假的官方感和紧迫感。2. 编造了死无对证的空难受害者（2001年空难）来诱惑您瓜分巨款。3. 存在 'DOLLAS', 'COPERATION' 等低级拼写错误。邮件没有包含任何链接，目的是引诱您直接回复并建立联系，最终骗取“手续费”。"
+"""Michael Duff"" <michael.duff@sri.com>","[Razor-users] Re: Can't call method ""log"" with SA/Razor2","This is happening due to insufficient write access to the 'razor-agent.log' file. I was getting the same error, but only as a non-root user. As a quick workaround, you can do 'chmod go+w razor-agent.log'. 
+
+In Agent.pm, when then the Logger object is created, it doesn't check whether the logfile is writable by the current user. Then, when a write attempt is made, it bails out with the 'unblessed reference' error. Hope that helps, 
+Michael 
+
+> I just noticed the following log entries in my syslog with the latest 
+> Spamassassin CVS (set up using spamc/spamd) and razor-agents 2.14: 
+> 
+> Jul 26 17:30:09 timmy spamd[54928]: razor2 check skipped: No such file or 
+> directory Can't call method 'log' on unblessed reference at 
+> /usr/local/lib/perl5/site_perl/5.6.1/Razor2/Client/Agent.pm line 211
+> 
+> Any ideas on the problem? 
+> 
+> - Robert 
+
+------------------------------------------------------- 
+This sf.net email is sponsored by: ThinkGeek 
+Welcome to geek heaven. http://thinkgeek.com/sf 
+_______________________________________________ 
+Razor-users mailing list 
+Razor-users@lists.sourceforge.net 
+https://lists.sourceforge.net/lists/listinfo/razor-users","https://lists.sourceforge.net/lists/listinfo/razor-users",0,"Legitimate","【专家解析】这是一封安全的合法邮件。它来自一个真实的开源技术邮件列表（Mailing List）。虽然正文中包含代码和日志报错信息，但这是技术讨论的正常现象。邮件底部包含了官方的 SourceForge (sf.net) 订阅管理链接，发件人只是在回答另一个用户的技术提问，没有制造恐慌，也没有索要任何敏感信息。"
+"Rodent of Unusual Size <Ken.Coar@Golux.Com>","Re: Asteroids anyone ?","James Rogers wrote:
+> 
+> I don't think a ballistic missile defense system will be much help
+> against a rock a couple thousand kilometers in diameter.
+
+Doesn't apply to this one; you're off by three orders of magnitude.
+Only 2km diametre, this one. Of course, that's still a lot of mass
+to hit the planet even if it *is* in the form of dust and gas.
+
+Even if Shrub's wrist-rocket managed to vaporise it, we'd still get transference to the Earth's energy balance, only to the atmosphere rather than the litho- or hydrosphere.
+
+-- 
+#ken P-)}
+
+Ken Coar, Sanagendamgagwedweinini 
+http://Golux.Com/coar/
+Author, developer, opinionist http://Apache-Server.Com/
+
+""Millennium hand and shrimp!""
+http://xent.com/mailman/listinfo/fork","http://xent.com/mailman/listinfo/fork",0,"Legitimate","【专家解析】这是一封安全的合法邮件。这是一封公共邮件列表中的日常闲聊（讨论小行星与导弹防御）。发件人不仅拥有清晰的个人签名档（Signature），而且语气轻松自然。邮件中的链接都是导向发件人的个人主页和邮件列表的官方管理页面，没有任何伪装、恐吓或诱导行为。"
+"Dag Nygren <dag@newtech.fi>","Re: Ringing bell on other computer","> > > >>>>> On Tue, 8 Oct 2002, ""Dag"" == Dag Nygren wrote: 
+> > Dag> but when procmail runs it it doesn't, presumably as it 
+> > Dag> doesn't have the authorization to communicate with the 
+> > Dag> laptop, beeing another user? 
+> > 
+> > I don't know anything about the KDE sound server but I'd guess 
+> > your problem is the 'environment' in which procmail runs. You 
+> > don't say what procmail is running from. 
+
+Sorry about that, procmail is run by the qmail delivery agent to presort all mail I get. But anyway, I found an error message in procmail.log, which solved the problem. 
+
+The following line in my delivery script seems to work fine now: 
+DISPLAY=:0.0 artsplay 
+
+Thanks,
+Dag 
+_______________________________________________ 
+Exmh-users mailing list 
+Exmh-users@redhat.com 
+https://listman.redhat.com/mailman/listinfo/exmh-users","https://listman.redhat.com/mailman/listinfo/exmh-users",0,"Legitimate","【专家解析】这是一封安全的合法邮件。它属于 Linux 用户社区 (Exmh-users) 的正常技术交流。邮件中多层嵌套的 '>' 符号是电子邮件客户端在回复时自动生成的标准引用格式。邮件底部附带了真实的 RedHat 邮件列表退订/管理链接。这是一封纯粹的经验分享邮件，没有任何恶意企图。"
+"Skip Montanaro <skip@pobox.com>","[Spambayes] Deployment","Guido> Takers? How is ESR's bogofilter packaged? SpamAssassin? The
+Guido> Perl Bayes filter advertised on slashdot?
+
+Dunno about the other tools, but SpamAssassin is a breeze to incorporate into a procmail environment. Lots of people use it in many other ways. For performance reasons, many people run a spamd process and then invoke a small C program called spamc which shoots the message over to spamd and passes the result back out. 
+
+Basic procmail usage goes something like this:
+
+:0fw
+| spamassassin -P
+
+:0
+* ^X-Spam-Status: Yes
+$SPAM
+
+Which just says, ""Run spamassassin -P reinjecting its output into the processing stream. If the resulting mail has a header which begins 'X-Spam-Status: Yes', toss it into the folder indicated by the variable $SPAM.""
+
+SpamAssassin also adds other headers as well, which give you more detail about how its tests fared. I'd like to see spambayes operate in at least this way: do its thing then return a message to stdout with a modified set of headers which further processing downstream can key on.
+
+Skip","",0,"Legitimate","【专家解析】这是一封安全的合法邮件，内容是开发者之间关于反垃圾邮件工具 (SpamAssassin / Spambayes) 的底层技术讨论。邮件正文包含了代码片段，但这属于技术交流的正常上下文。发件人是知名的 Python 核心开发者之一，没有附带任何要求您点击或登录的钓鱼链接。这是一封非常典型的企业级技术沟通邮件。"
+"Chip Paswater <turk182@chipware.net>","Re: [Razor-users] keep submitting known spam?","> > To reiterate, the idea behind Razor is to turn 1 bit of information from
+> > the user (this message is or isn't spam) into a comprehensive filteration
+> > system. Everything from computation of signatures for content
+> > identification, to assignment of confidence and trust, distribution of
+> > signatures, etc is done automagically.
+> 
+> Well, a little more than one bit -- you have to transmit the signature, 
+> plus now the entire message body. Plus your ID. 
+> Plus the rights to all intellectual property contained in any 
+> email message you submit.
+
+Perhaps a feature can be added to razor-report, so that it checks whether a message is spam before it submits it. If it is spam, then don't send the body, 4 signatures, etc, just up the ""rating"" for that individual spam.
+
+-------------------------------------------------------
+This sf.net email is sponsored by: ThinkGeek
+Welcome to geek heaven.
+http://thinkgeek.com/sf
+_______________________________________________
+Razor-users mailing list
+Razor-users@lists.sourceforge.net
+https://lists.sourceforge.net/lists/listinfo/razor-users","https://lists.sourceforge.net/lists/listinfo/razor-users",0,"Legitimate","【专家解析】这是一封安全的合法邮件。它来自 SourceForge (sf.net) 上的开源项目 (Razor) 邮件列表。邮件内容是开发者之间关于软件功能的正常技术讨论。底部的 ThinkGeek 赞助商广告和退订链接是早期免费邮件列表的常见特征，不包含任何恶意钓鱼企图。"
+"Gary Lawrence Murphy <garym@canada.com>","Re: Java is for kiddies",">>>>> ""R"" == Robert Harley writes: 
+
+R> Depends who writes it. One guy will write a bug every 5 lines, 
+R> another every 5000 lines. Put them both on a project and that 
+R> will average out to a bug every 4.995 lines. 
+
+And a Java program, due to the extensive class libraries, will weigh in at 10% the number of lines of the equivalent C program. QED. 
+
+-- 
+Gary Lawrence Murphy
+TeleDynamics Communications Inc
+Business Advantage through Community Software : http://www.teledyn.com
+""Computers are useless. They can only give you answers.""(Pablo Picasso)","http://www.teledyn.com",0,"Legitimate","【专家解析】这是一封安全的合法邮件。这是技术社区中典型的“编程语言之争”闲聊。正文中的 '>>>>>' 和 'R>' 是早期邮件客户端常见的层级引用符号。发件人带有结构完整的个人签名档 (Signature Block)，包括公司名称、主页链接以及一句名人名言，这是极客文化中非常典型的真实邮件格式。"
+"kevin lyda <kevin+dated+1029244066.f56e49@ie.suberic.net>","Re: [ILUG] slashdot EW Dijkstra humor","On Thu, Aug 08, 2002 at 12:00:04PM +0100, Padraig Brady wrote:
+> Of course you can create write-only code in any language.
+> There's even a competition for obfuscated C code which is always
+> worth a look: http://www.es.ioccc.org/main.html
+
+yes, always fun. it's a good way to learn the little details of c.
+
+> p.s. what sort of processing do you do with:
+> kevin+dated+1029235349.f17378@ie.suberic.net
+
+that's a dated address:
+
+ % tmda-check-address kevin+dated+1029235349.f17378@ie.suberic.net
+ STATUS: VALID
+ EXPIRES: Tue Aug 13 10:42:29 2002 UTC
+
+which means anyone can send email to that address with no problem until that date. after that they have to confirm. more info can be found here: www.tmda.net.
+
+kevin
+
+-- 
+kevin@suberic.net that a believer is happier than a skeptic is no more to
+fork()'ed on 37058400 the point than the fact that a drunken man is happier
+meatspace place: home than a sober one.
+
+-- 
+Irish Linux Users' Group: ilug@linux.ie
+http://www.linux.ie/mailman/listinfo/ilug for (un)subscription information.","http://www.linux.ie/mailman/listinfo/ilug",0,"Legitimate","【专家解析】这是一封安全的合法邮件，来自爱尔兰 Linux 用户组 (ILUG)。发件人地址看起来很奇怪 (kevin+dated...)，但这实际上是 Unix 系统中合法的“地址扩展 (Subaddressing)”技术，用于防垃圾邮件。正文中包含了终端命令和复杂的极客签名档，属于纯技术交流，无恶意诱导。"
+"""Andy C"" <andy@r2-dvd.org>","[zzzzteana] Animal attraction for sale","http://news.bbc.co.uk/1/hi/england/2515127.stm
+
+A bizarre collection of stuffed animals could fetch up to 2m when it is sold by a Cornwall museum.
+The Museum of Curiosities is home to a menagerie of 10,000 Victorian stuffed animals.
+The museum, next to the Jamaica Inn on Bodmin Moor, gets about 30,000 visitors a year.
+But now the inn's owner Kevin Moore has decided to sell.
+
+Mr Moore said: ""It was very fashionable to have taxidermy on your mantlepiece in Victorian times, but it is not really in favour now.""
+Nevertheless, figures of up to 2m for the collection have been discussed.
+
+------------------------ Yahoo! Groups Sponsor ---------------------~-->
+Share the magic of Harry Potter with Yahoo! Messenger
+http://us.click.yahoo.com/4Q_cgB/JmBFAA/46VHAA/7gSolB/TM
+---------------------------------------------------------------------~->
+
+To unsubscribe from this group, send an email to:
+forteana-unsubscribe@egroups.com
+
+Your use of Yahoo! Groups is subject to http://docs.yahoo.com/info/terms/","http://news.bbc.co.uk/1/hi/england/2515127.stm",0,"Legitimate","【专家解析】这是一封安全的合法邮件。这是早期 Yahoo! Groups 兴趣群组自动分发的新闻邮件。虽然底部带有一长串看似杂乱的赞助商链接 (Yahoo! Groups Sponsor) 和退订指南，但这在邮件群组中是标准的自动化脚标。正文分享的是真实的 BBC 动物新闻链接，没有索要凭证或敏感信息。"
+"""Sidney Markowitz"" <sidney@sidney.com>","Re: [Razor-users] False Positives on EFF Messages","Bob Proulx wrote: 
+To: 
+Sent: Friday, August 02, 2002 9:59 PM 
+Subject: Re: [Razor-users] False Positives on EFF Messages 
+
+> If spammers spoof a From: Bugtraq address then their 
+> spam is automatically revoked by you. 
+
+Good point, but notice that cmeclax said in his example procmail recipe: 
+
+:0 * !^(some Bugtraq-specific header) 
+
+It should be possible to pick a header that a spammer is not likely forge. He was even careful not to reveal in public just what header(s) he is checking. 
+
+-- 
+sidney 
+
+------------------------------------------------------- 
+This sf.net email is sponsored by: ThinkGeek 
+Welcome to geek heaven. 
+http://thinkgeek.com/sf 
+_______________________________________________ 
+Razor-users mailing list 
+Razor-users@lists.sourceforge.net 
+https://lists.sourceforge.net/lists/listinfo/razor-users","https://lists.sourceforge.net/lists/listinfo/razor-users",0,"Legitimate","【专家解析】这是一封安全的合法邮件，内容是关于探讨“误报 (False Positives)”的技术讨论。邮件中的 ':0 * !^...' 是一段用于过滤邮件的 procmail 真实代码片段，由于在技术交流中频繁引用代码，这种格式非常常见，不属于乱码或恶意攻击负载。"
+"""C.Lee Taylor"" <leet@leenx.co.za>","Re: --with ...","Greetings ... 
+
+> PS: Yup, I'm back from my holidays ;-) I hope you did not miss us at all ... ;-0 
+> I think I'll use this ""--with "" switch more and more where possible. 
+
+Mmm, great stuff ... Now to get the RedHat Samba packager to do the same thing ... I have used their spec file and found a few problems in it, and one of them was just hashing out things for other use ... 
+
+Now to get to grips with the Kernel ... still have not found an easy way to rebuild the Kernel without having to wait an hour for it to generate the headers for all arch ... arrrrhhhh ... 
+
+Mailed 
+Lee 
+_______________________________________________ 
+RPM-List mailing list 
+http://lists.freshrpms.net/mailman/listinfo/rpm-list","http://lists.freshrpms.net/mailman/listinfo/rpm-list",0,"Legitimate","【专家解析】这是一封安全的合法邮件。这是一封来自 RedHat 软件打包列表 (RPM-List) 的轻松技术交流邮件。发件人甚至使用了颜文字 ';-0' 并抱怨了编译内核所需的时间 ('arrrrhhhh')，展现了真实人类沟通的情感。底部的管理链接也是标准合法的邮件列表服务。"
+"newscientist <rssfeeds@spamassassin.taint.org>","Radio gives mighty roar to quiet cars","URL: http://www.newsisfree.com/click/-6,8106968,1440/
+Date: Not supplied
+
+A patented system allows drivers of hushed modern vehicles to enjoy the throaty engine sounds of classic cars, all in synch with your driving.","",0,"Legitimate","【专家解析】这是一封安全的合法邮件。它是从 RSS 订阅源自动抓取并转发到邮箱的新闻快讯。虽然内容非常简短且没有署名，但它的行为仅仅是提供一篇关于“汽车声音技术”的新闻摘要和链接，没有使用任何胁迫性语言，也没有要求您登录任何账户。"
+"""Satelle, StevenX"" <stevenx.satelle@intel.com>","[ILUG] Digital Cameras","Has anyone had any experience with using a digital camera with Linux, I'm thinking of buying one. 
+
+The camera will definitely be a HP camera (Since I work for them and get a company discount) either a photosmart 318 or a photosmart 120 and I would prefer to know before I buy if I can get it to work or not.
+
+Steven Satelle
+TAC
+i606 4372
+
+-- 
+Irish Linux Users' Group: ilug@linux.ie
+http://www.linux.ie/mailman/listinfo/ilug for (un)subscription information.
+List maintainer: listmaster@linux.ie","http://www.linux.ie/mailman/listinfo/ilug",0,"Legitimate","【专家解析】这是一封安全的合法邮件。发件人正在爱尔兰 Linux 用户组 (ILUG) 中询问关于惠普数码相机的硬件兼容性问题。邮件逻辑清晰，包含了发件人的真实工作部门信息 (TAC) 和分机号。完全属于正常的互助交流。"
