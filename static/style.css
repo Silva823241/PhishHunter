@@ -3,6 +3,47 @@
     padding: 0;
     box-sizing: border-box;
 }
+/* Raw Email View纯文本拟真邮件风格 */
+.raw-email-view {
+    background-color: #ffffff;
+    border: 1px solid #999;
+    padding: 15px;
+    font-family: "Courier New", Courier, monospace;
+    color: #000000;
+    text-align: left;
+    border-radius: 0;
+}
+.email-subject {
+    font-size: 1.1em;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+.email-sender {
+    font-size: 0.9em;
+    color: #333333;
+    margin-bottom: 10px;
+}
+.email-divider {
+    border: 0;
+    border-bottom: 1px dashed #cccccc;
+    margin: 10px 0 15px 0;
+}
+.email-body-text {
+    white-space: pre-wrap;
+    line-height: 1.4;
+    font-size: 14px;
+}
+.email-body-text a {
+    color: #0000EE;
+    text-decoration: underline;
+}
+.email-body-text a:visited {
+    color: #551A8B;
+}
+.email-body-text a:hover {
+    color: #FF0000;
+    cursor: pointer;
+}
  /* 页面的公共底色与骨架 */
 .base-page {
     display: flex;

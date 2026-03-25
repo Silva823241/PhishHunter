@@ -17,14 +17,14 @@
             <a href="/" class="btn-abort">Abort Mission</a>
             </div>
             <hr class="divider">
-            <div class="email-content">
-                <h3>{{ email['subject'] }}<h3>
-                <p>sender: {{ email['sender'] }}</p>
-                <p>body: {{ email['body'] }}</p>
-
-                {% if email['url'] %}
-                    <p>Link:<span>{{ email['url'] }}</span></p>
-                {% endif %}
+            <div class="email-content raw-email-view">
+                <h2 class="email-subject">Subject: {{ email['subject'] }}</h2>
+                
+                <p class="email-sender">From: &lt;{{ email['sender'] }}&gt;</p>
+                
+                <hr class="email-divider">
+                
+                <div class="email-body-text">{{ email['body'] | urlize }}</div>
             </div>
             <hr class="divider">
             <form action="/submit" method="post" class="dashboard-controls">

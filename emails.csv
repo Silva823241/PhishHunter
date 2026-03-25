@@ -1,0 +1,149 @@
+sender,subject,body,url,is_phishing,category,explanation
+"ebay@ebay.com","You turned on a passkey","Hi Jack,
+
+Now that you’ve added a passkey, you’ll enjoy a faster sign-in. You can use the passkey stored in your password manager instead of entering your password the next time you sign in. Sign in with the passkey by using your face, fingerprint or PIN.
+
+If you didn’t add this passkey, you should change your password immediately. Changing your password will turn off your passkey.
+
+Change your password: https://accounts.ebay.co.uk/acctsec/security-center
+
+Email reference ID: [#547bbce0d9924c60837169f99f778f2a#]_[#547bbce0d9924c60837169f99f778f2a#]
+
+We don't check replies to this email address, so please don't reply to this message. If you have a question, go to Help & Contact: https://ocsnext.ebay.co.uk/ocs/home.
+
+eBay sent this message to Jack. Learn more about account protection: https://pages.ebay.co.uk/help/account/protecting-account.html. eBay is committed to your privacy. Learn more about our privacy notice and user agreement.
+
+This email was sent by eBay (UK) Limited, which may use affiliates to provide eBay services. If you reside outside the United Kingdom, please refer to the User Agreement for the contact data of your contracting party.
+
+©1995-2026 eBay Inc., eBay (UK) Limited, registered in England and Wales with number 03726028, registered office at 1 More London Place, London, SE1 2AF, United Kingdom","https://accounts.ebay.co.uk/acctsec/security-center",0,"Brand_Security","【专家解析】这是一封合法的官方安全通知邮件。发件人地址 @ebay.com 是真实的，邮件中提供的修改密码链接也指向官方域名 ebay.co.uk。邮件没有使用极端的恐吓词汇强制用户立刻点击，而是提供了在不需要时如何处理的客观建议。"
+"no-reply@anaconda.cloud","Final notice: Data deletion will occur","Data Deletion Notice
+
+Hello Jack,
+
+Because the 30 days have passed and you still haven't accessed Anaconda Notebooks, we will proceed with the deletion of the data and files you have stored.
+
+You will continue to have an Anaconda Cloud account and can access Anaconda Notebooks again anytime in the future.
+
+Sign In to Anaconda Notebooks: https://nb.anaconda.cloud
+
+Thanks for being an Anaconda user.
+
+Contact Us: usercare@anaconda.com
+Manage Account: https://anaconda.cloud/profile/subscriptions
+
+Need assistance? Contact us at usercare@anaconda.com
+
+© Copyright 2026 Anaconda, Inc. All Rights Reserved.","https://nb.anaconda.cloud",0,"Brand_Security","【专家解析】这是一封合法的官方服务通知。发件人使用的是官方域名 anaconda.cloud。虽然标题包含 'Final notice' 和 'Data deletion' 这样的紧迫词汇，但这属于系统自动执行策略的常规通知，其提供的登录链接也是真实官方的 Anaconda Notebooks 地址。"
+"noreply@github.com","[GitHub] Please review this sign in","Hey Jack!
+
+Your GitHub account was successfully signed in to but we did not recognize the location of the sign in. You can review this sign in attempt by visiting https://github.com/settings/sessions/authentications/3097932388
+
+If you recently signed in to your account, you do not need to take any further action.
+
+If you did not sign in to your account, your password may be compromised. Visit https://github.com/settings/security to create a new, strong password for your GitHub account.
+
+For more information, see https://docs.github.com/articles/keeping-your-account-and-data-secure/ in the GitHub Docs.
+
+To see this and other security events for your account, visit https://github.com/settings/security-log
+
+If you run into problems, please contact support by visiting https://github.com/contact
+
+Thanks,
+The GitHub Team","https://github.com/settings/sessions/authentications/3097932388",0,"Brand_Security","【专家解析】这是一封标准的 GitHub 官方安全警告邮件。它详细说明了发生的事情（异地登录成功），但并没有催促用户进行恐慌性操作。它提供了多个直接指向 github.com/settings 的官方安全审查链接，而不是要求用户点击一个未知的“立即验证”按钮。"
+"registration@care.boots.com","Thanks for registering","Hello Jack,
+
+Thanks for registering your boots.com account. If you haven't registered with us and believe this email has been sent in error, please contact us: https://www.boots.com/contact-us
+
+Are you a Boots Advantage Card member? Be sure to link your Boots Advantage Card: https://www.boots.com/advantage-card with your boots.com account if you haven't already. Alternatively, sign up online today: https://www.boots.com/AdvantageCardApply and start collecting points for every £1 you spend. More points means more treats for you!
+
+If you'd like any help managing your Boots account please see our help page: https://www.boots.com/?fa_category=All. Details of our terms and conditions can be found online.
+
+Many thanks,
+Boots Customer Care
+
+To ensure our emails reach you, please add registration@care.boots.com to your address book
+
+boots.com is a trading name of Boots UK Limited.
+
+(Registered Office, 1, Thane Road West, Nottingham, NG2 3AA. Registered England 928555).","https://www.boots.com/AdvantageCardApply",0,"Brand_Security","【专家解析】这是一封合法的账号注册欢迎邮件。发件人后缀 @care.boots.com 属于 Boots 集团。虽然其中包含营销属性的积分引导，但其本质是账号验证和服务通知，且提供的所有帮助和联系链接均指向合法的 boots.com 主域名。"
+"no-reply@accounts.google.com","Security alert","[Google]
+
+Your password was changed
+
+Jack
+
+The password for your Google Account was changed. If you didn't change it, you should recover your account: https://accounts.google.com/RecoverAccount
+
+You can also see security activity at
+https://myaccount.google.com/notifications
+
+You received this email to let you know about important changes to your Google Account and services.
+© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA","https://accounts.google.com/RecoverAccount",0,"Brand_Security","【专家解析】这是一封非常典型的合法 Google 密码修改通知。发件人是官方的 accounts.google.com。在纯文本结构下，它直接提供了干净的 HTTPS 链接用于账号恢复，并且没有任何恐吓用户如果不在短时间内操作就会锁定账号的极端话术。"
+"no-reply@accounts.google.com","Security alert","[Google]
+
+You allowed Microsoft apps & services access to some of your Google Account data
+
+Jack
+
+If you didn't allow Microsoft apps & services access to some of your Google Account data, someone else may be trying to access your Google Account data.
+
+Take a moment now to check your account activity and secure your account.
+
+Check activity: https://accounts.google.com/AccountChooser
+
+To make changes at any time to the access that Microsoft apps & services has to your data, go to your Google Account: https://myaccount.google.com/connections/overview
+
+You can also see security activity at
+https://myaccount.google.com/notifications
+
+You received this email to let you know about important changes to your Google Account and services.
+© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA","https://accounts.google.com/AccountChooser",0,"Brand_Security","【专家解析】这是一封合法的第三方应用授权通知（OAuth 授权）。邮件使用了克制且客观的语言（'someone else may be trying to access'），提供了前往 myaccount.google.com 的官方链接以供审查，没有利用倒计时或红色的紧急字眼来制造不必要的恐慌。"
+"verify@x.com","New login to X from ChromeDesktop on Windows","[X Logo]
+
+We noticed a login to your account @Jack from a new device. Was this you?
+
+New login
+Location* New York, USA
+Device                 ChromeDesktop on Windows
+*Location is approximate based on the login's IP address.
+
+If this was you
+You can ignore this message. There's no need to take any action.
+
+If this wasn't you
+Complete these steps now to protect your account.
+
+* Change your password: https://twitter.com/account/confirm_email_reset
+You'll be logged out of all your active X sessions except the one you're using at this time.
+* Review the apps that have access to your account and revoke access to any unfamiliar apps. Learn more: https://help.x.com/managing-your-account/connect-or-revoke-access-to-third-party-apps
+
+Help | Email security tips
+We sent this email to @Jack
+X Corp. 1355 Market Street, Suite 900 San Francisco, CA 94103","https://twitter.com/account/confirm_email_reset",0,"Brand_Security","【专家解析】这是一封合法的 X (Twitter) 异地登录警告邮件。发件人使用的是官方域名 x.com。邮件客观地列出了登录地点和设备，并没有使用极端恐吓的词汇。它同时给出了“是你本人”和“不是你本人”的两种指导，且重置密码的链接指向了合法的 twitter.com 根域名。"
+"P.Support <infos@2015p.com>","Action Required: Update Your Account Information","Dear Client,
+
+We noticed some unusual activity and need you to verify your account information. To ensure your services are not interrupted, please confirm your identity.
+
+Verify your account here: https://www.paypa1-security-update.com/verify
+
+If you don't recognize this activity, please log in and report it immediately.
+
+Help Center | Privacy | Security
+© 2026 PayPal Inc. All rights reserved.","https://www.paypa1-security-update.com/verify",0,"Brand_Security","【专家解析】暂定"
+"payments-noreply@google.com","Google Payments: You have closed your Google payments profile","[Google]
+
+You have closed your Google payments profile.
+
+Jack,
+
+You have closed your Google payments profile. 
+
+You can still view your transaction history and other information on your Google Account page.
+
+If you didn't authorize this change, or if you want to reopen your Google payments profile, please contact us within 30 days: https://support.google.com/paymentscenter/contact/default. Otherwise, we'll permanently close this payments profile on December 30, 2025.
+
+Payments profile ID: 5602-9793-5880
+
+Google LLC 1600 Amphitheatre Parkway, Mountain View, CA 94043
+
+You have received this mandatory email service announcement to update you about important changes to your Google product or account.","https://support.google.com/paymentscenter/contact/default",0,"Financial_Billing","【专家解析】这是一封合法的 Google 支付资料变动通知。值得注意的是，虽然它给出了 '30 days' 的期限和 'permanently close' (永久关闭) 的后果，但这属于正常金融合规的法律通知，并非无理恐吓。发件人地址合法，且支持链接指向了真实的 support.google.com 官方页面。"

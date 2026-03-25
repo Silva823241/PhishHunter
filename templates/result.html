@@ -34,13 +34,14 @@
 
         <details class="email-review">
             <summary>Click to Review Original Email</summary>
-            <div class="email-content">
-                <p><strong>Subject:</strong> {{ email['subject'] }}</p>
-                <p><strong>Sender:</strong> {{ email['sender'] }}</p>
-                <p><strong>Body:</strong> {{ email['body'] }}</p>
-                {% if email['url'] %}
-                    <p><strong>Link:</strong> <span>{{ email['url'] }}</span></p>
-                {% endif %}
+
+            <div class="email-content raw-email-view" style="margin-top: 15px;">
+                <h3 class="email-subject">Subject: {{ email['subject'] }}</h3>
+                <p class="email-sender">From: &lt;{{ email['sender'] }}&gt;</p>
+                
+                <hr class="email-divider">
+                
+                <div class="email-body-text">{{ email['body'] | urlize }}</div>
             </div>
         </details>
         <div class="action-area">
