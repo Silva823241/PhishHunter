@@ -1,81 +1,111 @@
-import pytest
 from app import calculate_score
 
-
+#Arrange, Act, Assert 测试遵循了标准的AAA原则
 def test_legitimate_email():
-    """测试完全正常的邮件，得分应该为0"""
-    score, logs = calculate_score(
-        sender="service@paypal.com",
-        url="https://www.paypal.com/login",
-        subject="Your monthly statement",
-        body="Here is your statement for this month."
+    """Test a perfectly legitimate email 测试完全正常的邮件，得分应为 0"""
+    result = calculate_score(
+        sender="test@company.com",
+        url="https://company.com",
+        subject="test",
+        body="test"
     )
-    assert score == 0
-    assert len(logs) == 0
+    assert result['score'] == 0
+    assert len(result['rules']) == 0
 
-def test_invalid_sender_format():
-    """测试发件人格式错误，触发基础格式校验规则 (+30)"""
-    score, logs = calculate_score(
-        sender="not-an-email",
+def test_rule1_free_provider():
+    """Rule 1：Free Email Providers 免费公共邮箱检测"""
+    result = calculate_score(
+        sender="test@gmail.com",
+        url="https://company.com",
+        subject="test",
+        body="test"
+    )
+    assert result['score'] == 15
+    assert any("free public email provider" in rule for rule in result['rules'])
+
+def test_rule2_generic_greetings():
+    """Rule 2：Generic Greetings 泛化称呼检测"""
+    result = calculate_score(
+        sender="test@company.com",
+        url="https://company.com",
+        subject="test",
+        body="dear customer"
+    )
+    assert result['score'] == 15
+    assert any("Generic greeting detected" in rule for rule in result['rules'])
+
+def test_rule3_urgency_threat():
+    """Rule 3：Urgency & Threat 紧迫感与威胁"""
+    result = calculate_score(
+        sender="test@company.com",
+        url="https://company.com",
+        subject="test",
+        body="urgent"
+    )
+    assert result['score'] == 20
+    assert any("High urgency" in rule for rule in result['rules'])
+
+def test_rule4_financial_request():
+    """Rule 4：Financial/Sensitive Request 财务与敏感信息索要"""
+    result = calculate_score(
+        sender="test@company.com",
+        url="https://company.com",
+        subject="test",
+        body="invoice"
+    )
+    assert result['score'] == 15
+    assert any("requests for payment" in rule for rule in result['rules'])
+
+def test_rule5_suspicious_hyphenated_domain():
+    """Rule 5: Suspicious Hyphenated Domains 高危组合域名检测"""
+    result = calculate_score(
+        sender="test@secure-test.com",
+        url="https://secure-test.com",
+        subject="test",
+        body="test"
+    )
+    assert result['score'] == 40 
+    assert any("high-risk hyphenated keywords" in rule for rule in result['rules'])
+
+def test_rule6_url_shortener():
+    """Rule 6: URL Shorteners 短链接滥用 """
+    result = calculate_score(
+        sender="test@company.com",
+        url="https://bit.ly/test",
+        subject="test",
+        body="test"
+    )
+    assert result['score'] == 25
+    assert any("URL shortener detected" in rule for rule in result['rules'])
+
+def test_rule7_domain_mismatch():
+    """Rule 7：Domain Mismatch 域名不匹配"""
+    result = calculate_score(
+        sender="test@companya.com",
+        url="https://companyb.com",
+        subject="test",
+        body="test"
+    )
+    assert result['score'] == 25
+    assert any("Domain Mismatch" in rule for rule in result['rules'])
+
+def test_rule8_bec_ceo_fraud():
+    """Rule 8：BEC / CEO Fraud 商业电子邮件妥协/CEO欺诈 """
+    result = calculate_score(
+        sender="test@company.com",
         url="",
-        subject="Hello",
-        body="Test body"
+        subject="test",
+        body="urgent wire transfer"
     )
-    assert score >= 30
-    assert "Sender email format is invalid." in logs
-
-def test_domain_impersonation():
-    """测试同形异义词攻击，把paypa1伪造成paypal (+45)"""
-    score, logs = calculate_score(
-        sender="service@paypa1.com",
-        url="",
-        subject="Alert",
-        body="Test"
-    )
-    assert score >= 45
-    """检查日志中是否正确指出了伪造的品牌"""
-    assert any("impersonates 'paypal'" in log for log in logs)
-
-def test_url_with_ip_address():
-    """测试URL中包含原始IP地址 (+50)"""
-    score, logs = calculate_score(
-        sender="admin@company.com",
-        url="http://192.168.1.50/login",
-        subject="Login Required",
-        body="Please login."
-    )
-    assert score >= 50
-    assert "URL uses an IP address instead of a domain name." in logs
-
-def test_url_with_at_symbol():
-    """测试URL中包含@符号的混淆攻击 (+30)"""
-    score, logs = calculate_score(
-        sender="admin@company.com",
-        url="https://www.google.com@evil.com",
-        subject="Check this",
-        body="Link inside"
-    )
-    assert score >= 30
-    assert "URL contains '@' symbol, possibly to hide the true destination." in logs
-
-def test_urgent_language_detection():
-    """测试正文/标题中的紧急或操纵性词汇 (+15分)"""
-    score, logs = calculate_score(
-        sender="admin@company.com",
-        url="",
-        subject="URGENT: Verify your account immediately",
-        body="Your account will be suspended."
-    )
-    assert score >= 15
-    # 检查正则匹配是否抓取到了 'urgent' 或 'immediately'
-    assert any("urgency language pattern" in log for log in logs)
+    assert result['score'] == 70
+    assert any("CRITICAL: BEC Alert" in rule for rule in result['rules'])
 
 def test_score_cap():
-    """测试得分上限：即使触发多项规则，总分也不应超过 100"""
-    score, _ = calculate_score(
-        sender="service@paypa1.com",
-        url="http://192.168.1.50/login",
-        subject="Urgent: lock account",
-        body="Verify your credential immediately"
+    """Maximum test score 触发极多规则，总分必需为100"""
+    result = calculate_score(
+        sender="test@secure-test.com",
+        url="https://update-account.com",
+        subject="test",
+        body="dear customer urgent invoice"
     )
-    assert score == 100
+    assert result['score'] == 100

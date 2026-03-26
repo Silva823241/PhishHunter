@@ -4,8 +4,6 @@ from flask import Flask, render_template, request, session, redirect, url_for
 from dotenv import load_dotenv
 import re
 import tldextract
-import validators
-from difflib import SequenceMatcher
 import random
 
 app = Flask(__name__)
@@ -18,86 +16,82 @@ DATABASE = os.path.join(BASE_DIR, 'database.db')
 #强制读取绝对路径下的.env文件
 load_dotenv(os.path.join(BASE_DIR, '.env'))
 
-#检测引擎the detection engine
+#The Detection Engine 检测引擎
 def calculate_score(sender, url, subject, body):
-    risk_score = 0
-    detection_logs = []
-    target_brands = [
-                "paypal", "google", "microsoft", "amazon", 
-                "apple", "facebook", "netflix", "bankofamerica"
-            ]
+    """
+    基于8项核心检测规则
+    计算邮件的钓鱼风险分数
+    """
+    score = 0
+    triggered_rules = []
 
-    #sender
-    if sender:
-        #基础格式syntax validation
-        if not validators.email(sender):
-            risk_score += 30
-            detection_logs.append("Sender email format is invalid.")
-        #域名仿冒检测domain impersonation detection
-        else:
-            sender_extracted = tldextract.extract(sender)
-            #二级域名常代表品牌名Second-Level Domain represents the brand name
-            sender_root = sender_extracted.domain.lower()
-            
-            if sender_root in target_brands:
-                pass
-            else:
-                for brand in target_brands:
-                    #同形异义词攻击homographic attacks
-                    similarity = SequenceMatcher(None, sender_root, brand).ratio()
-                    if similarity >= 0.80:
-                        risk_score += 45
-                        detection_logs.append(
-                            f"Sender domain '{sender_root}' impersonates '{brand}'"
-                        )
-                        break
-    #url
-    if url:
-        #基础格式syntax validation
-        if not validators.url(url):
-            risk_score += 10
-            detection_logs.append("URL format is invalid.")
-
-        url_extracted = tldextract.extract(url)
-        #子域名混淆subdomain obfuscation
-        for brand in target_brands:
-            if brand in url_extracted.subdomain:
-                if url_extracted.domain != brand:
-                    risk_score += 45
-                    detection_logs.append(f"Suspicious subdomain contains '{brand}' but root domain is '{url_extracted.domain}'")
-                    break
-        #IP地址ip address
-        if validators.ipv4(url_extracted.domain):
-            risk_score += 50
-            detection_logs.append("URL uses an IP address instead of a domain name.")
-
-        if "@" in url:
-            risk_score += 30
-            detection_logs.append("URL contains '@' symbol, possibly to hide the true destination.")
-        #可疑的顶级域名suspicious Top-Level Domains
-        suspicious_tlds = ['xyz', 'top', 'club', 'info', 'shop']
-        if url_extracted.suffix in suspicious_tlds:
-            risk_score += 10
-            detection_logs.append(f"URL uses a Top-Level Domain: .{url_extracted.suffix}")
-    #subject and body
-    text = (subject or "") + " " + (body or "")
-
-    urgent_patterns = [
-        r"\b(urgent|immediately|suspend|restrict|verify)\b",
-        r"\b(account.*lock|lock.*account)\b",
-        r"\b(password|credential|bank|update details)\b"
-    ]
-    #正则匹配regular expression match
-    for pattern in urgent_patterns:
-        match = re.search(pattern, text, re.IGNORECASE)
-        if match:
-            risk_score += 15
-            detection_logs.append(f"Detected urgency language pattern: '{match.group()}'")
-            break
+    content = (str(subject) + " " + str(body)).lower()
     
-    final_score = min(risk_score, 100)
-    return final_score, detection_logs
- 
+    #用tldextract精准提取发件人和URL的根域名
+    sender_ext = tldextract.extract(str(sender))
+    sender_domain = f"{sender_ext.domain}.{sender_ext.suffix}" if sender_ext.domain else ""
+    
+    url_domain = ""
+    if url and str(url).strip():
+        url_ext = tldextract.extract(str(url))
+        url_domain = f"{url_ext.domain}.{url_ext.suffix}" if url_ext.domain else ""
+
+    #Rule 1：Free Email Providers 免费公共邮箱检测
+    free_providers = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com', '126.com', '163.com']
+    if sender_domain in free_providers:
+        score += 15
+        triggered_rules.append("[Sender Anomaly] Originates from a free public email provider.")
+
+    #Rule 2：Generic Greetings 泛化称呼检测
+    if re.search(r'\b(dear customer|dear client|dear user|dear member|dear account holder)\b', content):
+        score += 15
+        triggered_rules.append("[Social Engineering] Generic greeting detected (e.g., 'Dear Customer').")
+
+    #Rule 3：Urgency & Threat 紧迫感与威胁
+    urgency_keywords = [r'urgent', r'immediately', r'within \d+ hours', r'suspended', r'locked', r'action required', r'permanently cancelled']
+    if any(re.search(kw, content) for kw in urgency_keywords):
+        score += 20
+        triggered_rules.append("[Threat Indicator] High urgency or account suspension threats found in context.")
+
+    #Rule 4：Financial/Sensitive Request 财务与敏感信息索要
+    financial_keywords = [r'wire transfer', r'invoice', r'payment details', r'bank details', r'refund', r'gift card', r'credit card']
+    if any(re.search(kw, content) for kw in financial_keywords):
+        score += 15
+        triggered_rules.append("[Financial Risk] Contains requests for payment, wire transfer, or sensitive billing info.")
+
+    #Rule 5: Suspicious Hyphenated Domains 高危组合域名检测
+    suspicious_domain_words = ['secure', 'update', 'verify', 'auth', 'alert', 'support', 'refund', 'prize']
+    if sender_domain and '-' in sender_domain and any(word in sender_domain for word in suspicious_domain_words):
+        score += 20
+        triggered_rules.append("[Domain Anomaly] Sender domain contains high-risk hyphenated keywords typical of spoofing.")
+        
+    if url_domain and '-' in url_domain and any(word in url_domain for word in suspicious_domain_words):
+        score += 20
+        triggered_rules.append("[Domain Anomaly] Destination URL contains high-risk hyphenated keywords typical of phishing links.")
+
+    #Rule 6: URL Shorteners 短链接滥用
+    shorteners = ['bit.ly', 'tinyurl.com', 't.co', 'ow.ly', 'is.gd']
+    if url_domain in shorteners:
+        score += 25
+        triggered_rules.append("[Obfuscation] URL shortener detected. Often used to mask malicious destinations.")
+
+    #Rule 7：Domain Mismatch 域名不匹配
+    if url_domain and sender_domain and sender_domain not in free_providers:
+        if sender_domain != url_domain and url_domain not in shorteners:
+            score += 25
+            triggered_rules.append("[CRITICAL: Domain Mismatch] The destination URL does not match the sender's corporate domain.")
+
+    #Rule 8：BEC / CEO Fraud 商业电子邮件妥协/CEO欺诈
+    if not url_domain and re.search(r'wire transfer|bank details|routing number', content) and re.search(r'urgent|today|immediately', content):
+        score += 35
+        triggered_rules.append("[CRITICAL: BEC Alert] Urgent wire transfer request detected without any external links. High risk of CEO Fraud.")
+
+    score = min(score, 100)
+
+    return {
+        'score': score,
+        'rules': triggered_rules
+    }
 
 #辅助函数helper function
 def get_db_connection():
@@ -122,10 +116,9 @@ def home():
 
         conn = get_db_connection()
         cursor = conn.cursor()
-        #随机抽取题目1为钓鱼邮件0为正常邮件
-        cursor.execute('SELECT id FROM emails WHERE is_phishing = 1 ORDER BY RANDOM() LIMIT 4')
+        cursor.execute('SELECT id FROM emails WHERE is_phishing = 1 ORDER BY RANDOM() LIMIT 7')
         phish_ids = [row['id'] for row in cursor.fetchall()]
-        cursor.execute('SELECT id FROM emails WHERE is_phishing = 0 ORDER BY RANDOM() LIMIT 1')
+        cursor.execute('SELECT id FROM emails WHERE is_phishing = 0 ORDER BY RANDOM() LIMIT 3')
         legit_ids = [row['id'] for row in cursor.fetchall()]
         conn.close()
 
