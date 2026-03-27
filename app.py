@@ -5,6 +5,9 @@ from dotenv import load_dotenv
 import re
 import tldextract
 import random
+import csv
+import io
+from flask import Response
 
 app = Flask(__name__)
 app.secret_key = 'dev-secret'
@@ -154,15 +157,16 @@ def play():
     conn.close()
 
     #获取系统的风险分析，将其作为Hint模式的提示
-    system_score, system_logs = calculate_score(
+    engine_result = calculate_score(
         sender=email['sender'],
         url=email['url'],
         subject=email['subject'],
         body=email['body']
     )
+    system_logs = engine_result['rules']
 
-    return render_template("game.html", 
-                           email=email, 
+    return render_template("game.html",
+                           email=email,
                            show_hint=show_hint,
                            logs=system_logs,
                            step=current_email_number,
@@ -196,7 +200,7 @@ def submit():
         return "Error: Email not found", 404
 
     #调用检测引擎生成分析数据
-    system_score, system_logs = calculate_score(
+    engine_result = calculate_score(
         sender = email_data['sender'],
         url = email_data['url'],
         subject = email_data['subject'],
@@ -206,6 +210,8 @@ def submit():
     explanation_text = email_data['explanation']
     actual_status = email_data['is_phishing']
 
+    system_score = engine_result['score']
+    system_logs = engine_result['rules']
     #判断玩家对错compare user's judgment and truth
     #布尔逻辑比较boolean logic comparison
     player_guessed_phish = (player_choice == 'phish')
@@ -309,6 +315,66 @@ def admin():
     conn.close()
 
     return render_template("admin.html", records=all_records)
+
+#Admin Data Export 管理员面板导出CSV报告
+@app.route("/admin/export")
+def export_data():
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    
+    # 提取用来评估Confusion Matrix的数据
+    cursor.execute('''
+        SELECT 
+            results.id,
+            results.created_at,
+            results.player_name,
+            results.game_mode,
+            emails.category,
+            emails.is_phishing,
+            results.player_choice,
+            results.is_correct
+        FROM results
+        JOIN emails ON results.email_id = emails.id
+        ORDER BY results.created_at DESC
+    ''')
+    records = cursor.fetchall()
+    conn.close()
+
+    #在内存中创建一个字符串缓冲区
+    output = io.StringIO()
+    #创建一个CSV写入器
+    csv_exporter = csv.writer(output)
+
+    #写入表头
+    csv_exporter.writerow([
+        'Record ID',
+        'Timestamp',
+        'Agent Name',
+        'Game Mode',
+        'Email Category',
+        'Is Phishing',
+        'Player Choice',
+        'Is Correct'
+    ])
+
+    #遍历数据库结果，逐行写入数据
+    for row in records:
+        csv_exporter.writerow([
+            row['id'],
+            row['created_at'],
+            row['player_name'],
+            row['game_mode'],
+            row['category'],
+            row['is_phishing'],
+            row['player_choice'],
+            row['is_correct']
+        ])
+
+    #组装HTTP响应，提取缓冲区的内容
+    response = Response(output.getvalue(), mimetype='text/csv')
+    response.headers["Content-Disposition"] = "attachment; filename=player_data.csv"
+
+    return response
 
 if __name__ == "__main__":
     app.run(debug=True)

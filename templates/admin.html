@@ -10,6 +10,9 @@
     <div class="admin-container solid-panel">
         <div class="admin-header">
             <h2>PhishHunter Command Center</h2>
+            <a href="/admin/export">
+                <button class="btn-primary">Export CSV</button>
+            </a>
             <a href="/">
                 <button class="btn-primary">Return to Base</button>
             </a>
@@ -35,7 +38,9 @@
                     <td>{{ row['created_at'] }}</td>
                     <td><strong>{{ row['player_name'] }}</strong></td>
                     <td>{{ row['game_mode'] | title }}</td>
-                    <td class="badge bg-category badge-truth">{{ row['category'] }}</span></td>
+                    <td>
+                        <span class="badge bg-category badge-truth">{{ row['category'] }}</span>
+                    </td>
                     <td class="text-ellipsis" title="{{ row['subject'] }}">
                             {{ row['subject'] }}
                     </td>

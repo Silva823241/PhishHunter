@@ -10,7 +10,7 @@ Please verify your identity immediately to restore full access.
 Verify Account Now >
 
 If you do not complete this within 24 hours, your account will be permanently suspended.
-PayPal Security Team","http://paypal-verification-update.com/auth",1,"Brand_Security","经典 PayPal 账号受限钓鱼。文本极短，直接利用『24小时永久封禁』制造极致的恐慌感。这测试引擎能否在极少文本的情况下，精准捕捉到发件人域名的异常和强烈的胁迫词汇。"
+PayPal Security Team","http://paypal-verification-update.com/auth",1,"Brand_Security","This is a classic brand impersonation attack targeting your financial accounts. The attacker uses extreme panic tactics—threatening 'permanent suspension within 24 hours'—to bypass your rational thinking. Notice the sender domain (paypal-secure-center.com) and the URL; they are deceptive lookalikes, not the official 'paypal.com'. Never click links in emails claiming your account is restricted; always log in directly through the official app or website."
 "support@apple-id-verification.com","Your Apple ID has been locked for security reasons","[Apple]
 
 Dear Customer,
@@ -23,7 +23,7 @@ Unlock Apple ID >
 
 --------------------------------------------------
 Apple Security Terms and Conditions:
-As part of our commitment to your privacy and security, Apple continuously monitors accounts for suspicious activities. By maintaining an Apple ID, you agree to our updated Security and Privacy Policies. Apple Distribution International Ltd. is located at Hollyhill Industrial Estate, Cork, Ireland. If you do not verify your identity within 48 hours, your iCloud data may be subjected to our automated deletion protocol to prevent unauthorized access. This email is automatically generated, please do not reply. Copyright © 2026 Apple Inc. All rights reserved.","http://verify-apple-id-update.com",1,"Brand_Security","Apple ID 异地登录钓鱼。这是一封典型的『文本填充攻击 (Text Padding)』，攻击者在底部编造了冗长的假法律条款和版权声明，试图稀释正文中的风险特征，迷惑基于字数或简单关键词检测的安全引擎。"
+As part of our commitment to your privacy and security, Apple continuously monitors accounts for suspicious activities. By maintaining an Apple ID, you agree to our updated Security and Privacy Policies. Apple Distribution International Ltd. is located at Hollyhill Industrial Estate, Cork, Ireland. If you do not verify your identity within 48 hours, your iCloud data may be subjected to our automated deletion protocol to prevent unauthorized access. This email is automatically generated, please do not reply. Copyright © 2026 Apple Inc. All rights reserved.","http://verify-apple-id-update.com",1,"Brand_Security","This is a Credential Harvesting attack utilizing a 'Text Padding' evasion technique. The attacker tries to legitimize the email by burying the core threat under a mountain of fake legal jargon and copyright notices at the bottom. The core red flag remains: an unofficial sender domain (apple-id-verification.com) demanding you to unlock your account via a suspicious link. Ignore the fake legal noise and never verify your Apple ID through email links."
 "security-team@microsoft-auth-team.com","Unusual sign-in activity detected","[Microsoft]
 
 Hi Jack,
@@ -39,7 +39,7 @@ If this wasn't you, please report this user and secure your account immediately.
 
 Report the user >
 
-The Microsoft account team","http://microsoft-report-fraud.com/secure",1,"Brand_Security","微软异常登录钓鱼。伪装得非常像真实的微软警告，但恶意链接并没有指向真正的 account.microsoft.com，而是指向了一个伪造的欺诈举报页面，诱导用户自己输入密码来『拦截攻击』。"
+The Microsoft account team","http://microsoft-report-fraud.com/secure",1,"Brand_Security","This is a highly deceptive spoofing attack mimicking a genuine Microsoft security alert. It leverages reverse psychology: instead of asking you to log in directly, it urges you to 'report the user' to secure your account. However, the destination URL (microsoft-report-fraud.com) is a fake domain designed to steal your password the moment you try to file the report. Always check your recent sign-in activity directly from your official Microsoft account settings, not from an email prompt."
 "copyright@instagram-support-team.com","Copyright Infringement Notice - Account Deletion Pending","[Instagram]
 
 Dear Jack,
@@ -51,7 +51,7 @@ According to the Digital Millennium Copyright Act (DMCA), we are required to del
 If you believe this is a mistake, please file an appeal here:
 File Copyright Appeal >
 
-Instagram Trust & Safety Team","http://ig-copyright-appeal.com",1,"Brand_Security","Instagram 版权警告钓鱼。专门针对内容创作者和年轻人。它不谈账号被盗，而是用『侵犯版权将被销号』作为诱饵，利用受害者急于申诉自证清白的心理来盗取社交媒体凭证。"
+Instagram Trust & Safety Team","http://ig-copyright-appeal.com",1,"Brand_Security","This is a targeted phishing attack exploiting the fear of consequence, often aimed at content creators. Instead of the usual 'account hacked' narrative, it threatens account deletion over a fake 'Copyright Infringement'. This psychological trigger rushes you into clicking the 'Appeal' link to prove your innocence. Notice the illegitimate sender domain (instagram-support-team.com). Authentic copyright strikes are handled inside the official Instagram app, not via threatening emails."
 "alerts@barclays-fraud-prevention.com","IMPORTANT: Your online banking has been suspended","[Barclays]
 
 Dear Customer,
@@ -65,14 +65,14 @@ Cancel Transaction & Verify >
 Barclays Fraud Prevention Team
 --------------------------------------------------
 Fraud Prevention and Regulatory Notice:
-Barclays Bank UK PLC is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority. In accordance with the UK Payment Services Regulations, we are obligated to freeze accounts showing anomalous high-risk transactions. Please be aware that Barclays will never ask you for your PIN or password over the phone. However, digital verification is required to lift this security hold. Failure to comply may result in a formal report to the National Crime Agency (NCA).","http://barclays-online-auth.com",1,"Brand_Security","巴克莱银行冻结警告。结合了具体的假金额（£895）和极长的英国金融监管机构（FCA/NCA）的假警告。这种长短结合的策略是对安全引擎鲁棒性的极大考验。"
+Barclays Bank UK PLC is authorised by the Prudential Regulation Authority and regulated by the Financial Conduct Authority. In accordance with the UK Payment Services Regulations, we are obligated to freeze accounts showing anomalous high-risk transactions. Please be aware that Barclays will never ask you for your PIN or password over the phone. However, digital verification is required to lift this security hold. Failure to comply may result in a formal report to the National Crime Agency (NCA).","http://barclays-online-auth.com",1,"Brand_Security","This is a sophisticated banking lure combining specific financial details with fabricated regulatory threats. By citing a fake £895.00 transaction to a crypto exchange and padding the email with official-sounding jargon from the FCA and NCA, the attacker creates a highly convincing scenario. However, a real bank will never suspend your account and force you to resolve it via an external link (barclays-online-auth.com). If you ever see a message like this, call the phone number on the back of your bank card immediately."
 "noreply@whatsapp-web-alerts.com","New device linked to your WhatsApp","[WhatsApp]
 
 A new Windows PC was just linked to your WhatsApp account via WhatsApp Web.
 
 If you did not do this, someone may be reading your private messages.
 
-Unlink Device Immediately >","http://whatsapp-unlink-device.com",1,"Brand_Security","WhatsApp 设备绑定钓鱼。字数极少，一击致命。利用用户害怕隐私泄露的极度恐慌感，由于文本太少，极其考验引擎对 URL 域名特征的提取能力。"
+Unlink Device Immediately >","http://whatsapp-unlink-device.com",1,"Brand_Security","This is a brief but highly effective phishing attempt exploiting privacy fears. By claiming a new device was linked to your WhatsApp, the attacker triggers immediate panic about someone reading your private messages. With such short text, the biggest red flag is the sender and the URL: whatsapp-web-alerts.com and whatsapp-unlink-device.com are fake lookalike domains, not the official 'whatsapp.com'."
 "security@amazon-account-alert.com","Did you request a password reset?","[Amazon]
 
 Jack,
@@ -84,7 +84,7 @@ If you made this request, you can safely ignore this email.
 If you DID NOT make this request, your account is at risk. Please secure your account immediately:
 Secure Account Now >
 
-Amazon Security","http://amazon-cancel-reset.com/auth",1,"Brand_Security","亚马逊反向密码重置钓鱼。这是一种高级心理战，它模仿了合法邮件的『如果你操作了请忽略』的话术，诱导没有操作过的用户因为害怕而点击恶意链接。"
+Amazon Security","http://amazon-cancel-reset.com/auth",1,"Brand_Security","This is a sophisticated psychological trap known as a reverse password reset lure. It perfectly mimics the legitimate 'ignore this if you made the request' phrasing. Because you didn't make the request, it creates an immediate sense of alarm, pushing you to click the fake amazon-cancel-reset.com link to 'secure' your account. Always verify the sender's domain—here, amazon-account-alert.com is illegitimate."
 "ebay@ebay.com","You turned on a passkey","Hi Jack,
 
 Now that you’ve added a passkey, you’ll enjoy a faster sign-in. You can use the passkey stored in your password manager instead of entering your password the next time you sign in. Sign in with the passkey by using your face, fingerprint or PIN.
@@ -101,7 +101,7 @@ eBay sent this message to Jack. Learn more about account protection: https://pag
 
 This email was sent by eBay (UK) Limited, which may use affiliates to provide eBay services. If you reside outside the United Kingdom, please refer to the User Agreement for the contact data of your contracting party.
 
-©1995-2026 eBay Inc., eBay (UK) Limited, registered in England and Wales with number 03726028, registered office at 1 More London Place, London, SE1 2AF, United Kingdom","https://accounts.ebay.co.uk/acctsec/security-center",0,"Brand_Security","这是一封合法的官方安全通知邮件。发件人地址 @ebay.com 是真实的，邮件中提供的修改密码链接也指向官方域名 ebay.co.uk。邮件没有使用极端的恐吓词汇强制用户立刻点击，而是提供了在不需要时如何处理的客观建议。"
+©1995-2026 eBay Inc., eBay (UK) Limited, registered in England and Wales with number 03726028, registered office at 1 More London Place, London, SE1 2AF, United Kingdom","https://accounts.ebay.co.uk/acctsec/security-center",0,"Brand_Security","This is a legitimate security notification from eBay. The sender address strictly matches the official @ebay.com domain, and the provided links direct you to the genuine ebay.co.uk root domain. Notice the calm, objective tone: it provides clear instructions on what to do if you didn't authorize the action, without resorting to artificial countdowns or extreme threats."
 "no-reply@accounts.google.com","Security alert","[Google]
 
 You allowed Microsoft apps & services access to some of your Google Account data
@@ -120,7 +120,7 @@ You can also see security activity at
 https://myaccount.google.com/notifications
 
 You received this email to let you know about important changes to your Google Account and services.
-© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA","https://accounts.google.com/AccountChooser",0,"Brand_Security","这是一封合法的第三方应用授权通知（OAuth 授权）。邮件使用了克制且客观的语言（'someone else may be trying to access'），提供了前往 myaccount.google.com 的官方链接以供审查，没有利用倒计时或红色的紧急字眼来制造不必要的恐慌。"
+© 2026 Google LLC, 1600 Amphitheatre Parkway, Mountain View, CA 94043, USA","https://accounts.google.com/AccountChooser",0,"Brand_Security","This is a legitimate OAuth (third-party app) authorization alert from Google. The sender is the official accounts.google.com. Notice the restrained language: instead of demanding immediate action with a countdown, it objectively states that 'someone else may be trying to access' your data. The links provided lead directly to the official myaccount.google.com dashboard for your review."
 "verify@x.com","New login to X from ChromeDesktop on Windows","[X Logo]
 
 We noticed a login to your account @Jack from a new device. Was this you?
@@ -142,7 +142,7 @@ You'll be logged out of all your active X sessions except the one you're using a
 
 Help | Email security tips
 We sent this email to @Jack
-X Corp. 1355 Market Street, Suite 900 San Francisco, CA 94103","https://twitter.com/account/confirm_email_reset",0,"Brand_Security","这是一封合法的 X (Twitter) 异地登录警告邮件。发件人使用的是官方域名 x.com。邮件客观地列出了登录地点和设备，并没有使用极端恐吓的词汇。它同时给出了“是你本人”和“不是你本人”的两种指导，且重置密码的链接指向了合法的 twitter.com 根域名。"
+X Corp. 1355 Market Street, Suite 900 San Francisco, CA 94103","https://twitter.com/account/confirm_email_reset",0,"Brand_Security","This is a legitimate new login alert from X (formerly Twitter). The sender uses the official @x.com domain. The email objectively lists the login details and provides balanced guidance for both scenarios: 'If this was you' and 'If this wasn't you'. Crucially, the password reset link directs you to the legitimate twitter.com root domain rather than a deceptive lookalike."
 "rewards@tesco-customer-feedback.com","You have been selected: £50 Tesco Voucher","[Tesco]
 
 Hi Jack,
@@ -154,7 +154,7 @@ Claim your £50 Voucher >
 Just pay a small £1.99 delivery fee for the physical voucher to be mailed to your address.
 
 Thank you for shopping with us!
-Tesco Rewards Team","http://tesco-voucher-survey.com",1,"Personal_Promo","Tesco 问卷返利钓鱼。经典的『付小额邮费骗信用卡』套路。骗子用高额代金券做诱饵，最终目的是让你在假网站输入信用卡信息支付 £1.99 的邮费，随后疯狂盗刷。"
+Tesco Rewards Team","http://tesco-voucher-survey.com",1,"Personal_Promo","This is a classic 'Advance-Fee' scam. The attacker uses a £50 Tesco voucher as bait, but the real trap is the 'small £1.99 delivery fee'. Once you enter your credit card details on the fake tesco-voucher-survey.com site to pay this tiny fee, the attackers will steal your card information and drain your account. Never trust unexpected rewards that require you to pay a fee to claim them."
 "promo@spotify-premium-offers.com","Get 1 Year of Spotify Premium for FREE","[Spotify]
 
 Hey Jack,
@@ -164,7 +164,7 @@ Listen ad-free, offline, and in high quality.
 
 Claim Your Free Year >
 
-Offer expires in 2 hours. Don't wait!","http://spotify-free-premium.com/claim",1,"Personal_Promo","Spotify 免费会员钓鱼。极短的促销诱惑，配合『2小时过期』的极端限时，诱导用户迅速点击。属于典型的“贪婪+FOMO”双重打击。"
+Offer expires in 2 hours. Don't wait!","http://spotify-free-premium.com/claim",1,"Personal_Promo","This is a promotional lure relying heavily on FOMO (Fear Of Missing Out). The attacker offers an unbelievable deal—a free year of Spotify Premium—but pairs it with an extreme 2-hour deadline. This psychological pressure is designed to make you click the fake spotify-free-premium.com link before you have time to think rationally. Official promotions rarely have such aggressive, sudden expirations."
 "sales@rayban-clearance-store.com","Ray-Ban 90% OFF Flash Sale - 24 Hours Only!","[Ray-Ban]
 
 MASSIVE CLEARANCE SALE!
@@ -175,7 +175,7 @@ Aviators, Wayfarers, and more starting at just £15.
 Shop the Flash Sale >
 
 Hurry, stock is strictly limited and the sale ends in exactly 24 hours!
-Free shipping on all orders over £20.","http://rayban-flash-clearance.com",1,"Personal_Promo","Ray-Ban 骨折价闪促钓鱼。互联网上最泛滥的假冒奢侈品电商邮件。链接会指向一个高仿的购物网站，不仅骗取全额货款，还收集用户的家庭住址和卡号。"
+Free shipping on all orders over £20.","http://rayban-flash-clearance.com",1,"Personal_Promo","This is a counterfeit storefront scam, incredibly common on social media and email. The attacker uses a '90% OFF' flash sale and a strict 24-hour countdown to drive impulsive clicks. The link leads to a highly deceptive replica of the official store (rayban-flash-clearance.com). If you buy from here, you won't just lose your money; you'll also hand over your credit card and home address to cybercriminals."
 "executive-club@ba-rewards-promo.com","Your 50,000 Avios points are expiring today","[British Airways]
 
 Dear Executive Club Member,
@@ -188,7 +188,7 @@ Redeem Avios Points Now >
 
 --------------------------------------------------
 British Airways Executive Club Terms of Use:
-Avios points are issued subject to the Executive Club Terms and Conditions. Points expire after 36 months of inactivity. British Airways Plc is registered in England No. 1081574. Registered Office: Waterside, PO Box 365, Harmondsworth, UB7 0GB. If you choose not to redeem your points, they will be forfeited and cannot be recovered under any circumstances. Please refer to our online privacy policy for information on how we process your personal data.","http://ba-avios-redemption.com",1,"Personal_Promo","航空里程过期钓鱼。这封邮件长短结合得非常好，上方是制造『损失厌恶』的积分清零警告，下方填充了极其逼真的英国航空注册地址和冗长的常旅客条款，专门用来欺骗基于机器学习的检测引擎。"
+Avios points are issued subject to the Executive Club Terms and Conditions. Points expire after 36 months of inactivity. British Airways Plc is registered in England No. 1081574. Registered Office: Waterside, PO Box 365, Harmondsworth, UB7 0GB. If you choose not to redeem your points, they will be forfeited and cannot be recovered under any circumstances. Please refer to our online privacy policy for information on how we process your personal data.","http://ba-avios-redemption.com",1,"Personal_Promo","This attack expertly weaponizes 'Loss Aversion'—the fear of losing something you already own. By claiming 50,000 points expire tonight, it forces immediate action. Notice the 'Text Padding' evasion tactic at the bottom: the attacker copied real British Airways legal terms and registered addresses to trick automated security filters. Always check the actual sender domain (ba-rewards-promo.com is fake) and log into your loyalty account directly."
 "giveaway@boots-beauty-rewards.com","Claim your FREE Boots Summer Beauty Box","[Boots]
 
 Hello Jack,
@@ -200,7 +200,7 @@ To receive your beauty box, please confirm your delivery details.
 Claim My Beauty Box >
 
 Note: A standard shipping fee of £2.50 applies. Unclaimed boxes will be reassigned tomorrow.
-Boots UK Limited","http://boots-beauty-box-claim.com",1,"Personal_Promo","Boots 美妆盲盒中奖钓鱼。针对特定受众的实物抽奖诈骗，同样是利用极低运费（£2.50）骗取高价值的金融支付凭证。"
+Boots UK Limited","http://boots-beauty-box-claim.com",1,"Personal_Promo","This is a targeted 'Prize Winner' scam disguised as a beauty promotion. Similar to the Tesco scam, it uses a high-value physical item (a £120 Boots Box) as the hook, only to ask for a minimal £2.50 shipping fee. The fake boots-beauty-box-claim.com link is a credential harvesting page designed solely to steal your payment information. Real brands do not randomly select email addresses for expensive physical giveaways."
 "rewards@amazon-prize-winner.com","Congratulations Jack! You have been selected for a £500 Amazon Gift Card!","[Amazon]
 Exclusive Customer Reward Program
 
@@ -222,7 +222,7 @@ Thank you for being a valued customer.
 Best regards,
 The Customer Rewards Team
 © 2026 Customer Rewards Program. All rights reserved.
-If you no longer wish to receive special offers, you can unsubscribe here.","http://bit.ly/amz-claim-prize-892",1,"Personal_Promo","这是一封典型的『免费午餐/抽奖』型钓鱼邮件。它利用了人类的贪婪心理，提供了高达 £500 的无条件奖励。关键钓鱼特征包括：1. 发件人使用了高仿域名 @amazon-prize-winner.com 而不是 @amazon.com。2. 使用了『within 24 hours』的限时恐吓。3. 链接使用了 bit.ly 这样的短链接服务来掩盖真实的恶意目的地域名。"
+If you no longer wish to receive special offers, you can unsubscribe here.","http://bit.ly/amz-claim-prize-892",1,"Personal_Promo","This is a textbook 'Free Lunch' phishing attempt exploiting human greed. It promises an unconditional £500 reward but is riddled with red flags: the sender domain (amazon-prize-winner.com) is a cheap imitation, it uses a 24-hour urgency tactic, and the link is hidden behind a URL shortener (bit.ly). Scammers use short links to conceal the true, malicious destination. Never click shortened links in unsolicited emails."
 "offers@netflix-promo-team.com","Upgrade to Netflix Premium for Free","[Netflix]
 
 Jack, 
@@ -231,7 +231,7 @@ You've been selected for a free upgrade to Netflix Premium (4K + 4 screens).
 
 Confirm your account details to activate your free lifetime upgrade.
 
-Activate Premium >","http://netflix-premium-upgrade.com",1,"Personal_Promo","Netflix 免费升级钓鱼。字数少到极致，但由于诱惑极大（免费终身 4K 升级），且伪装了人们最常用的流媒体品牌，点击率极高。"
+Activate Premium >","http://netflix-premium-upgrade.com",1,"Personal_Promo","This is a minimalist but highly effective subscription lure. With extremely short text, the attacker relies entirely on the massive appeal of a 'free lifetime 4K upgrade' for a popular service like Netflix. Because the text is so brief, you must rely on technical indicators: the sender (netflix-promo-team.com) and the URL (netflix-premium-upgrade.com) are both fraudulent domains. Always verify subscription changes directly in your official app."
 "hsbcuk@mail01.hsbc.co.uk","Mr Jack, get up to £500 cashback with an ISA","A reward for making smart, tax-efficient decisions
 HSBC UK Wealth
 
@@ -280,7 +280,7 @@ ________________________________
 Your security is our priority
 In our emails, HSBC will never ask you for confidential information or to confirm your security details. Links within our emails will only take you to information pages. Please forward any suspicious emails to phishing@hsbc.co.uk
 
-HSBC UK Bank plc is registered in England & Wales with number 09928412. Registered office: 1 Centenary Square, Birmingham, B1 1HQ, United Kingdom. Authorised by the Prudential Regulation Authority. Financial Services Register number: 765112. © Copyright HSBC Group 2026. All Rights Reserved.","https://click.mail01.hsbc.co.uk/?qs=eyJkZWtJZCI6ImEyYjU2",0,"Personal_Promo","这是一封典型的银行理财促销邮件。虽然它提供了高达 £500 的现金返还极具诱惑力，但这是合法的商业促销。发件人使用了 hsbc.co.uk 的官方二级域名，最关键的是，邮件底部附带了极其详尽的合规条款（T&Cs）和风险提示（如：投资价值可能涨跌），这是正规金融机构的标志。"
+HSBC UK Bank plc is registered in England & Wales with number 09928412. Registered office: 1 Centenary Square, Birmingham, B1 1HQ, United Kingdom. Authorised by the Prudential Regulation Authority. Financial Services Register number: 765112. © Copyright HSBC Group 2026. All Rights Reserved.","https://click.mail01.hsbc.co.uk/?qs=eyJkZWtJZCI6ImEyYjU2",0,"Personal_Promo","This is a legitimate financial promotion from HSBC. While the £500 cashback offer seems highly lucrative, it is a genuine marketing campaign. Notice the official sender domain (mail01.hsbc.co.uk). Crucially, the email includes extensive Terms and Conditions and mandatory investment risk warnings at the bottom—hallmarks of a highly regulated, authentic financial institution. It is safe to interact with."
 "ikea@news.email.ikea.co.uk","Crack open up to 50% off in the Easter Sale","Easter savings on homeware you’ll love. Ends 12th April.
 
 No images? See what you're missing.
@@ -315,7 +315,7 @@ The Wonderful Everyday
 [Facebook] | [Pinterest] | [Instagram] | [YouTube] | [Twitter]
 
 Privacy policy | Unsubscribe
-This email is sent from IKEA Limited. Registered Office: 1 Bow Churchyard, London, EC4M 9DQ. Registered in England No. 1986283 © Inter IKEA Systems B.V. 2026","https://click.news.email.ikea.co.uk/?qs=eyJkZWtJZCI6ImY0NG",0,"Personal_Promo","这是一封标准的零售商（IKEA）节日大促邮件。虽然邮件中有强烈的 '50% off' 折扣诱惑，但它清晰地列出了具体的商品名称、原价与促销价对比、活动有效期，并附带了用户的真实会员积分和 ID 占位符。其发件人和链接均使用了 ikea.co.uk 的官方营销子域名。"
+This email is sent from IKEA Limited. Registered Office: 1 Bow Churchyard, London, EC4M 9DQ. Registered in England No. 1986283 © Inter IKEA Systems B.V. 2026","https://click.news.email.ikea.co.uk/?qs=eyJkZWtJZCI6ImY0NG",0,"Personal_Promo","This is a genuine retail marketing email from IKEA. Although it uses a strong '50% off' hook, it backs it up with specific product details, clear sale dates, and a placeholder for your actual IKEA Family ID. The sender uses an official marketing subdomain (news.email.ikea.co.uk). Authentic promotional emails provide transparency rather than relying on blind panic or hidden fees."
 "sender@mytrainpal.com","✨ Welcome Back! Exclusive Perks Inside:","[TRAINPAL]
 
 🚂 Unlock savings with code FBGB
@@ -351,7 +351,7 @@ Follow Us
 About TrainPal | Privacy Policy | Terms & Conditions
 If you’d prefer not to receive this type of email from mytrainpal.com, you can unsubscribe.
 This is an automatically generated email. Please do not respond to this message.
-Copyright© 2018 - 2026, mytrainpal.com. All rights reserved.","https://www.mytrainpal.com/train/home",0,"Personal_Promo","这是一封非常真实的『用户召回 (Win-back)』合法营销邮件。品牌方通过赠送专属折扣码（如 FBGB）来激活老用户。尽管它使用了『Last Chance』这种带有一定压迫感的词汇，但这是典型的商业 FOMO 策略。其发件人和重定向域名均完美指向 mytrainpal.com。"
+Copyright© 2018 - 2026, mytrainpal.com. All rights reserved.","https://www.mytrainpal.com/train/home",0,"Personal_Promo","This is a legitimate 'Win-back' marketing campaign. The brand is offering an exclusive discount code to re-engage you as a customer. While it uses the phrase 'Last Chance' to create a sense of commercial urgency, both the sender and the links perfectly match the official mytrainpal.com domain. There are no deceptive threats or requests for sensitive account credentials."
 "noreply@uber.com","Your Wednesday morning order with Uber Eats","[Uber Eats]
 
 Jan 28, 2026
@@ -378,7 +378,7 @@ London, UK
 
 This is not a tax invoice. The fee does not include additional charges levied by your bank. Please contact your bank directly for inquiries.
 Help Center | Terms | Privacy
-Uber London Limited","https://www.ubereats.com/en-GB/orders",0,"Financial_Billing","合法的优步外卖数字收据。发件人地址官方，邮件中没有任何诱导你点击修改支付信息的紧迫性按钮，仅作为账单凭证。其中包含部分脱敏的真实支付卡号（尾号 6216）。"
+Uber London Limited","https://www.ubereats.com/en-GB/orders",0,"Financial_Billing","This is an authentic digital receipt for a food delivery order. The sender is the official @uber.com. Notice the purely informational tone: there are no panic-inducing buttons urging you to 'update your payment details' or 'cancel this order' under threat. It also displays a securely masked payment card number, which is standard practice for legitimate transaction records."
 "googleplay-noreply@google.com","Your Google Play Order Receipt (19 Nov 2025)","[Google Play]
 
 Thank you!
@@ -403,7 +403,7 @@ Google Commerce Limited
 Gordon House, Barrow Street, Dublin 4, Ireland
 
 Right of withdrawal: For information on your right of withdrawal, see the attached Terms of Service.
-Legal Guarantee: If you are a consumer of digital content, services or goods in the European Economic Area (EEA), the EEA consumer law provides you with a legal guarantee.","https://play.google.com/store/account/subscriptions",0,"Financial_Billing","这是一封标准的 Google Play 订阅/试用收据。虽然提到了后续会扣费（£8.99/month），但邮件逻辑是告知性质的，且留给了用户充足的时间（一个月的试用期）去管理订阅。发件人和底部冗长的欧洲经济区（EEA）法律免责条款都是合法账单的典型特征。"
+Legal Guarantee: If you are a consumer of digital content, services or goods in the European Economic Area (EEA), the EEA consumer law provides you with a legal guarantee.","https://play.google.com/store/account/subscriptions",0,"Financial_Billing","This is a legitimate subscription confirmation from Google Play. While it mentions a future monthly charge, it provides a generous 30-day trial period for you to manage or cancel the subscription without pressure. The sender is the official @google.com, and the inclusion of detailed European Economic Area (EEA) consumer rights at the bottom is a strong indicator of an authentic corporate receipt."
 "payments-noreply@google.com","Google Payments: You have closed your Google payments profile","[Google]
 
 You have closed your Google payments profile.
@@ -420,7 +420,7 @@ Payments profile ID: 5602-9793-5880
 
 Google LLC 1600 Amphitheatre Parkway, Mountain View, CA 94043
 
-You have received this mandatory email service announcement to update you about important changes to your Google product or account.","https://support.google.com/paymentscenter/contact/default",0,"Financial_Billing","这是一封合法的 Google 支付资料变动通知。值得注意的是，虽然它给出了 '30 days' 的期限和 'permanently close' (永久关闭) 的后果，但这属于正常金融合规的法律通知，并非无理恐吓。发件人地址合法，且支持链接指向了真实的 support.google.com 官方页面。"
+You have received this mandatory email service announcement to update you about important changes to your Google product or account.","https://support.google.com/paymentscenter/contact/default",0,"Financial_Billing","This is a genuine account status notification from Google. It does mention a '30-day' deadline and 'permanent closure', but in the context of legal financial compliance, not a sudden threat. The email directs you to the official support.google.com domain if you need to reverse the action. Legitimate services provide clear, official support channels rather than demanding immediate, panicked clicks."
 "billing-update@amazon-security-alerts.com","Action Required: Your Prime Membership Payment Declined","[Amazon]
 
 Dear Jack,
@@ -434,7 +434,7 @@ Update Payment Method >
 If your payment method is not updated within 24 hours, your Prime benefits will be permanently cancelled.
 
 Best regards,
-Amazon Billing Team","http://update-amazon-billing-now.com/login",1,"Financial_Billing","典型的『支付失败/账号暂停』财务钓鱼。邮件极短，单刀直入，利用『失去特权』和『24小时期限』制造恐慌，诱导用户点击虚假链接更新信用卡信息。"
+Amazon Billing Team","http://update-amazon-billing-now.com/login",1,"Financial_Billing","This is a classic 'Payment Declined' financial phishing attack. The email is deliberately short and direct, weaponizing the fear of losing your Prime benefits within a strict '24-hour' window. This artificial panic is designed to rush you into clicking the fake update-amazon-billing-now.com link to harvest your credit card details. Always check your billing status directly on the official Amazon website."
 "no-reply@apple-invoice-services.com","Your receipt from Apple.","[Apple]
 
 Receipt
@@ -455,7 +455,7 @@ Cancel and Refund Transaction >
 You have 14 days from the date of purchase to request a refund. 
 --------------------------------------------------
 Apple Services Terms and Conditions:
-This transaction is subject to the Apple Media Services Terms and Conditions. Apple Distribution International Ltd. is located at Hollyhill Industrial Estate, Hollyhill, Cork, Ireland. Prices include VAT for EU customers. If you have questions about your purchase, please consult the Apple Support page. All rights reserved. Copyright © 2026 Apple Inc. Privacy Policy | Terms of Sale | Legal Information.","http://apple-refund-dispute-portal.com/cancel",1,"Financial_Billing","『高额假收据 (Refund Scam)』。攻击者故意伪造一笔高达 £99.99 的游戏充值账单。受害者看到后会立刻恐慌并点击『取消和退款』按钮。这种钓鱼邮件通常会像这封一样，在底部抄袭大量的官方长篇法律条款，以此绕过安全软件的短文本检测规则。"
+This transaction is subject to the Apple Media Services Terms and Conditions. Apple Distribution International Ltd. is located at Hollyhill Industrial Estate, Hollyhill, Cork, Ireland. Prices include VAT for EU customers. If you have questions about your purchase, please consult the Apple Support page. All rights reserved. Copyright © 2026 Apple Inc. Privacy Policy | Terms of Sale | Legal Information.","http://apple-refund-dispute-portal.com/cancel",1,"Financial_Billing","This is a 'Fake Invoice' or 'Refund Scam' designed to induce immediate panic. By fabricating a high-value £99.99 unauthorized charge, the attacker hopes you will instinctively click 'Cancel and Refund'. Notice the 'Text Padding' tactic: they pasted lengthy, genuine-looking Apple legal terms at the bottom to bypass spam filters. Never dispute a charge through an email link; always use the official Apple Support app or website."
 "service@paypal-invoice-alert.com","Invoice from Coinbase Crypto Exchange","[PayPal]
 
 Hello Jack,
@@ -472,7 +472,7 @@ If you did not make this purchase, your PayPal account may be compromised. Call 
 +44 0800 123 4567
 
 Please do not reply to this email. This mailbox is not monitored.
-Copyright © 1999-2026 PayPal. All rights reserved.","http://paypal-resolution-center-secure.com/dispute",1,"Financial_Billing","这也是一种极其流行的假发票钓鱼。它不仅仅提供恶意链接，还提供了一个『欺诈预防热线』电话。如果受害者拨打这个电话，就会落入印度或跨国诈骗中心的语音诈骗（Vishing）圈套，被引导安装远程控制软件并转账。"
+Copyright © 1999-2026 PayPal. All rights reserved.","http://paypal-resolution-center-secure.com/dispute",1,"Financial_Billing","This is a highly prevalent fake invoice scam, leveraging both PayPal and Coinbase branding. It features a dangerous dual-threat: a malicious link and a fake 'Fraud Prevention' phone number. Calling this number connects you directly to a scam call center (a Vishing attack), where operators will try to trick you into installing remote desktop software to drain your bank accounts. Never call phone numbers provided in suspicious invoices."
 "delivery-support@evri-parcel-tracking.com","Your parcel is waiting for delivery","[Evri]
 
 Hi Jack,
@@ -488,7 +488,7 @@ Pay Shipping Fee >
 If the fee is not paid within 48 hours, the parcel will be returned to the sender.
 
 Regards,
-Evri Delivery Team","http://evri-redelivery-fee.com/pay",1,"Financial_Billing","在英国极度泛滥的『邮政/快递欠费钓鱼 (Smishing/Phishing)』。利用极小的金额（如 £1.99）降低受害者的防备心。受害者一旦输入信用卡支付这笔小钱，信用卡信息就会被完全窃取并在暗网出售。"
+Evri Delivery Team","http://evri-redelivery-fee.com/pay",1,"Financial_Billing","This is a widespread 'Delivery Fee' phishing scam, heavily targeting UK residents. The attacker uses a highly believable scenario—a held parcel—and asks for a negligible £1.99 fee to lower your guard. However, paying this tiny fee on their fake evri-redelivery-fee.com site will expose your full credit card details to cybercriminals. Real couriers rarely demand customs fees via urgent email links."
 "refunds@tvlicensing-gov.uk.com","You have an outstanding refund of £39.50","[TV Licensing]
 
 Dear Customer,
@@ -504,7 +504,7 @@ Claim Your Refund >
 Note: For security reasons, this link will expire in 3 days.
 
 TV Licensing
-Darlington DL98 1TL","http://claim-tv-licence-refund.com/apply",1,"Financial_Billing","英国特色的『TV Licence 退款欺诈』。利用用户想要拿回退款的贪婪心理。发件人常常将 gov.uk 伪造在域名的子域或前缀中（如 tvlicensing-gov.uk.com），让人误以为是官方政府邮件。"
+Darlington DL98 1TL","http://claim-tv-licence-refund.com/apply",1,"Financial_Billing","This is a UK-specific 'TV Licence Refund' fraud. Instead of fear, it exploits greed—the desire to get money back. Look closely at the deceptive sender domain: tvlicensing-gov.uk.com is a privately registered fake site, cleverly using 'gov.uk' as part of the domain name to appear as an official government entity. Official government departments do not process refunds through expiring email links."
 "billing@norton-antivirus-renewal.com","Your Subscription has been Auto-Renewed","[Norton 360]
 
 Dear Jack,
@@ -524,7 +524,7 @@ If you wish to cancel this subscription and claim a full refund, you must contac
 Our representatives are available 24/7 to assist you.
 --------------------------------------------------
 Terms of Service and Cancellation Policy:
-By using Norton products, you agree to our End User License Agreement. Subscriptions automatically renew unless cancelled. If you cancel your subscription within 60 days of the purchase date, you are eligible for a full refund in accordance with our Consumer Protection guidelines. For technical support, visit our Help Desk. Norton is a trademark of Symantec Corporation. All rights reserved.","http://norton-refund-support.com",1,"Financial_Billing","『极客小队/杀毒软件续费诈骗』。典型的长文本钓鱼，利用高达 £249.99 的虚假扣费引发恐慌。这封邮件通常不依赖恶意链接，而是强烈引导受害者拨打虚假的客服电话（Refund Call Center），从而进行社会工程学电话诈骗。"
+By using Norton products, you agree to our End User License Agreement. Subscriptions automatically renew unless cancelled. If you cancel your subscription within 60 days of the purchase date, you are eligible for a full refund in accordance with our Consumer Protection guidelines. For technical support, visit our Help Desk. Norton is a trademark of Symantec Corporation. All rights reserved.","http://norton-refund-support.com",1,"Financial_Billing","This is a classic 'Antivirus Auto-Renewal' scam, primarily relying on social engineering rather than just malicious links. By claiming a massive £249.99 charge has already occurred, it triggers extreme panic. The primary goal is to force you to call the fake 'Billing Support' number provided. This is a Vishing (Voice Phishing) trap. If you call, scammers will manipulate you into granting them remote access to your computer."
 "support@netflix-billing-update.com","Please update your payment details","[Netflix]
 
 Hi Jack,
@@ -537,7 +537,7 @@ If your payment details are not updated within 48 hours, your Netflix membership
 
 Need help? We're here if you need it. Visit the Help Centre or contact us now.
 
-–The Netflix Team","http://netflix-update-payment-secure.com",1,"Financial_Billing","流媒体订阅续费钓鱼。抓住了用户不想被打断观影体验的心理。发件人和 URL 都是非法的，诱导用户到一个伪造的 Netflix 登录页面，从而窃取 Netflix 账号和绑定的信用卡。"
+–The Netflix Team","http://netflix-update-payment-secure.com",1,"Financial_Billing","This is a streaming subscription lure. It preys on the inconvenience of having your entertainment interrupted. The attacker threatens to suspend your Netflix access within 48 hours to force a hasty reaction. Both the sender (netflix-billing-update.com) and the URL are fraudulent lookalikes. Always update your payment information by navigating directly to the official Netflix app or website on your own."
 "david.smith@company-exec.com","Urgent: Wire Transfer Request","Hi Jack,
 
 Are you at your desk? I am currently in a meeting with our partners in London and need you to process an urgent wire transfer for an acquisition deal today. 
@@ -548,7 +548,7 @@ Do not discuss this with anyone else until the public announcement is made tomor
 
 Best regards,
 David Smith
-Chief Executive Officer"," ",1,"Internal_Work","这是一封极其经典的『CEO欺诈 (CEO Fraud) / BEC』钓鱼邮件。最大的特征是：没有恶意链接！攻击者伪造高管的邮箱（高仿域名 company-exec.com），利用权威施压（urgent, do not discuss with anyone）诱导财务人员回复并最终打款。这种纯文本的无链接钓鱼对安全引擎的自然语言处理 (NLP) 和急迫性分析提出了极高要求。"
+Chief Executive Officer"," ",1,"Internal_Work","This is a classic 'CEO Fraud' or Business Email Compromise (BEC) attack. Notice there are NO malicious links here. The attacker relies purely on authority and psychological pressure ('urgent', 'do not discuss with anyone') to bypass financial controls. Look at the deceptive sender domain: company-exec.com instead of the real company domain. Always verify urgent wire transfer requests via a trusted secondary channel, like a phone call to the executive."
 "it-support@company-portal-update.com","ACTION REQUIRED: Your Office 365 Password Expires in 24 Hours","Dear Jack,
 
 This is an automated notification from the IT Helpdesk.
@@ -560,7 +560,7 @@ If you wish to keep your current password, please validate your account immediat
 Verify and Keep Current Password >
 
 Thank you,
-IT Services Support Team","http://login.microsoft-online-sso.com/auth/jack",1,"Internal_Work","这是针对企业员工最高频的 IT 支持钓鱼。利用了员工害怕『账号被锁、影响工作』的恐惧心理。关键破绽在于发件人域名并非公司内部域名，且 URL 指向了一个带有迷惑性的外部假域名 (microsoft-online-sso.com)。真正的 IT 部门绝不会允许你『点击链接保留旧密码』。"
+IT Services Support Team","http://login.microsoft-online-sso.com/auth/jack",1,"Internal_Work","This is the most common corporate phishing lure: the fake IT Helpdesk alert. It exploits the fear of losing access to essential work systems. The red flags are glaring: the sender uses an unofficial domain (company-portal-update.com), and the URL directs you to a highly deceptive fake Microsoft login page (microsoft-online-sso.com). Real IT departments will never provide a link that allows you to 'keep your current password' when a mandatory reset is required."
 "hr@company-employee-benefits.com","Important: Updated 2026 Employee Handbook & Benefits","Dear Jack,
 
 As we expand our operations in New York and London, Human Resources has updated the 2026 Employee Handbook, which includes important changes to your PTO (Paid Time Off) and health benefits.
@@ -573,7 +573,7 @@ View Updated 2026 Handbook >
 Failure to acknowledge the new terms may result in delays to your upcoming payroll processing.
 
 Best regards,
-Human Resources Department","http://bit.ly/hr-handbook-2026-update",1,"Internal_Work","这是一封 HR 政策钓鱼邮件。它利用了与员工切身利益相关的 PTO 和薪酬作为诱饵，并设定了周五下午 5 点的 Deadlines 来施加压力。另一个高危特征是它使用了 bit.ly 短链接，正规企业的 HR 部门分发内部合规手册绝不会使用第三方外部短链接服务。"
+Human Resources Department","http://bit.ly/hr-handbook-2026-update",1,"Internal_Work","This is an Internal Spoofing attack disguised as an HR policy update. It uses your personal benefits (PTO and payroll) as bait and sets a strict Friday 5:00 PM deadline to force immediate compliance. A major red flag is the use of a URL shortener (bit.ly). Legitimate corporate HR departments will host internal documents on secure company intranets, never behind obscure third-party short links."
 "billing@invoices-docusign-secure.com","Overdue Invoice #88492 - Action Required","Dear Jack,
 
 Please find attached the overdue invoice #88492 for the office supplies delivered to the New York branch last month. 
@@ -586,7 +586,7 @@ If payment has already been sent, please disregard this notice.
 
 Sincerely,
 Accounts Receivable
-Global Supply Partners Ltd.","http://secure-billing-portal.com/invoice/88492/download",1,"Internal_Work","经典的『虚假发票 (Fake Invoice)』钓鱼。攻击者冒充供应商催收账款。这里的恶意 URL 往往指向一个伪造的登录页面（如伪造的 Microsoft 365 登录框），诱骗财务人员输入企业账号密码来『查看发票』，进而窃取公司凭证。"
+Global Supply Partners Ltd.","http://secure-billing-portal.com/invoice/88492/download",1,"Internal_Work","This is a 'Fake Invoice' phishing attack targeting the Accounts Payable department. The attacker impersonates a vendor, claiming an invoice is past due to create urgency and threaten a '5% late fee penalty'. The goal is to trick the employee into clicking the link, which leads to a fake login portal (secure-billing-portal.com) designed to harvest corporate credentials. Always verify invoices against internal purchase orders."
 "no-reply@sharepoint-docs-online.com","Sarah Connor sent you a secure document via OneDrive","Jack,
 
 Sarah Connor has shared a highly confidential document with you via Microsoft OneDrive for Business.
@@ -599,7 +599,7 @@ Due to the sensitivity of this document, it is protected by end-to-end encryptio
 Open Document >
 
 Microsoft OneDrive
-Protecting your corporate data.","http://onedrive.secure-share-view.com/Q2_report",1,"Internal_Work","这是利用协作工具（SharePoint/OneDrive）进行的钓鱼攻击。它冒充内部同事 Sarah 分发敏感文件。URL 看似包含 onedrive，但真实的根域名其实是 secure-share-view.com。这测试了检测引擎在遇到包含大厂名称的『子域名/长域名』时的拆解能力。"
+Protecting your corporate data.","http://onedrive.secure-share-view.com/Q2_report",1,"Internal_Work","This attack abuses the trust placed in corporate collaboration tools. It impersonates a colleague sharing a 'highly confidential' document. While the email looks like a genuine Microsoft OneDrive notification, the destination URL reveals the truth: the root domain is secure-share-view.com, not the official onedrive.com or sharepoint.com. Never enter your corporate credentials to view an unexpected document."
 "admin@mail-server-admin.com","Mailbox Quota Exceeded","Hi Jack,
 
 Your mailbox has reached 99% of its allocated storage limit (49.5 GB / 50.0 GB). 
@@ -610,7 +610,7 @@ To prevent any disruption to your daily operations, please click the link below 
 
 Request Additional Quota >
 
-System Administrator","http://webmail-upgrade-quota.com/login",1,"Internal_Work","传统的『邮箱爆满』钓鱼。话术非常经典，利用『无法收发新邮件』的业务中断风险来威胁受害者。发件人常常伪装成 System Administrator，但域名极不合规。"
+System Administrator","http://webmail-upgrade-quota.com/login",1,"Internal_Work","This is a traditional 'Mailbox Quota Exceeded' lure. The attacker threatens that you will not be able to send or receive emails, creating immediate panic over potential business disruption. The sender masquerades as a 'System Administrator', but the domain (mail-server-admin.com) is clearly fake. Furthermore, the link directs you to an unofficial portal (webmail-upgrade-quota.com) to steal your login details."
 "mark.johnson.employee@gmail.com","Direct Deposit Update","Hi Jack,
 
 I recently changed my bank and need to update my direct deposit information for this month's payroll processing. 
@@ -622,7 +622,7 @@ View Bank Details Form >
 
 Thanks,
 Mark Johnson
-Sales Director, London Office","http://payroll-update-form.com/mark_j",1,"Internal_Work","这是 BEC 中的『工资卡变更欺诈』。攻击者冒充内部员工（甚至连签名都对得上），使用个人邮箱（如 gmail.com）发信给 HR 或财务，要求更改工资卡收款账户。这不仅骗取点击，还可能直接导致公司资金打入黑客的账户。"
+Sales Director, London Office","http://payroll-update-form.com/mark_j",1,"Internal_Work","This is a devastating form of BEC known as 'Payroll Fraud'. The attacker impersonates an internal employee (sometimes even copying their real email signature) but sends the request from a personal email address (like @gmail.com). The goal is to trick HR or Finance into changing the employee's direct deposit details so their salary goes to the hacker's bank account. Never process payroll changes requested via email without verbal verification."
 "hr@company.com","2026 Bank Holiday Schedule & Office Closures","Dear Team,
 
 As we plan for the year ahead, Human Resources has finalized the 2026 Bank Holiday schedule for both the New York and London offices. 
@@ -634,7 +634,7 @@ View 2026 Holiday Calendar >
 If you have any questions regarding your personal annual leave balance, please check the portal or contact your line manager.
 
 Best regards,
-Human Resources","https://intranet.company.com/hr/holidays-2026",0,"Internal_Work","这是一封极其标准的内部 HR 合法邮件。语气平和，没有任何紧急催促（没有要求你 24 小时内点击）。更重要的是，它指向的 URL 是公司内部的内网域名（intranet.company.com），这在企业白名单中是非常典型的合法特征。"
+Human Resources","https://intranet.company.com/hr/holidays-2026",0,"Internal_Work","This is a perfectly legitimate internal HR communication. Notice the calm, informative tone—there are no urgent deadlines demanding action within 24 hours. The sender uses the official @company.com address, and crucially, the link directs you to the secure, internal corporate intranet (intranet.company.com). This is what safe corporate communication looks like."
 "it-helpdesk@company.com","Notice: Scheduled Server Maintenance this Weekend","Hi Jack,
 
 This is a quick notice to let you know that the IT department will be performing routine server maintenance and patching this Saturday from 10:00 PM to 2:00 AM (GMT).
@@ -647,7 +647,7 @@ For live status updates, you can check our dashboard:
 View IT Status Dashboard >
 
 Thank you for your patience,
-IT Support Team","https://intranet.company.com/it/status",0,"Internal_Work","合法的内部 IT 通知。真正的 IT 通知最显著的特征就是经常会出现『No action is required on your part（无需您采取任何行动）』。它只是做信息同步，绝不会要求用户输入密码来『确认升级』。"
+IT Support Team","https://intranet.company.com/it/status",0,"Internal_Work","This is an authentic IT Helpdesk notification. The most significant indicator of its legitimacy is the phrase 'No action is required on your part'. Real IT maintenance notices are meant to inform you of potential downtime, not to force you to verify passwords or click urgent links. Both the sender and the dashboard link use the official corporate domain."
 "sarah.connor@company.com","Meeting Notes: Q2 Marketing Strategy","Hi Jack,
 
 Thanks for your time during today's call. It was great catching up on the Q2 marketing strategy for the new product launch in New York.
@@ -658,4 +658,4 @@ Access Meeting Notes >
 
 Speak soon,
 Sarah Connor
-Marketing Manager","https://company.sharepoint.com/marketing/Q2_notes",0,"Internal_Work","这是一封正常的内部协作邮件。发件人使用的是公司后缀，语气是平常的同事交流（Thanks for your time, when you have a moment）。链接使用的是微软正规的 sharepoint.com 企业共享链接，毫无威胁。"
+Marketing Manager","https://company.sharepoint.com/marketing/Q2_notes",0,"Internal_Work","This is a standard, legitimate business email from a colleague. The tone is relaxed and professional ('when you have a moment'). The sender uses the official company email address, and the link points to a genuine corporate Microsoft SharePoint workspace (company.sharepoint.com). There is no artificial pressure or demand for sensitive information here."
