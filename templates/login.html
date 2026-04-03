@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PhishHunter - Admin Authentication</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="base-page home-page">
+
+    <div class="home-container glass-panel">
+        <h1 class="home-title">Restricted Area</h1>
+        
+        <form action="/admin/login" method="POST">
+
+            <input type="text" name="password" placeholder="Enter Admin Password" required autocomplete="off">
+            
+            {% if error %}
+            <p class="auth-error">
+                {{ error }}
+            </p>
+            {% endif %}
+
+            <button type="submit" class="btn-primary">Authenticate</button>
+
+        </form>
+
+        <div>
+            <a href="/">[ Return to Base ]</a>
+        </div>
+    </div>
+
+</body>
+</html>

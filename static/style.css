@@ -295,6 +295,15 @@ input[type="text"]:focus {
     transform: translateY(0);
     color: #05be05;
 }
+/* ====================login.html==================== */
+.auth-error {
+    color: #fe0000;
+    text-align: center;
+    margin-top: -10px;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    font-weight: bold;
+}
 /* ====================game.html==================== */
 .game-container {
     display: flex;

@@ -1,6 +1,6 @@
 import sqlite3
 import os
-from flask import Flask, render_template, request, session, redirect, url_for
+from flask import Flask, render_template, request, session, redirect, url_for, flash
 from dotenv import load_dotenv
 import re
 import tldextract
@@ -8,16 +8,19 @@ import random
 import csv
 import io
 from flask import Response
+from functools import wraps
 
-app = Flask(__name__)
-app.secret_key = 'dev-secret'
-
-#获取当前app.py所在的绝对路径
+#获取当前绝对路径并强制加载.env文件
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
-#将绝对路径与database.db拼接
 DATABASE = os.path.join(BASE_DIR, 'database.db')
-#强制读取绝对路径下的.env文件
 load_dotenv(os.path.join(BASE_DIR, '.env'))
+
+#初始化Flask应用
+app = Flask(__name__)
+
+#核心安全配置
+app.secret_key = os.environ.get('SECRET_KEY', 'secret123')
+ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'hunter123')
 
 #The Detection Engine 检测引擎
 def calculate_score(sender, url, subject, body):
@@ -291,8 +294,39 @@ def summarize():
                            fn_rate=fn_rate,
                            audit_logs=audit_logs)
 
+#Admin Authentication & Session Management 管理员身份验证与会话管理
+def admin_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if not session.get('is_admin'):
+            return redirect(url_for('admin_login'))
+        return f(*args, **kwargs)
+    return decorated_function
+
+#登陆路由
+@app.route("/admin/login", methods=['GET', 'POST'])
+def login():
+    error_message = None
+    if request.method == 'POST':
+        password_attempt = request.form.get('password')
+
+        if password_attempt == ADMIN_PASSWORD:
+            session['is_admin'] = True
+            return redirect(url_for('admin'))
+        else:
+            error_message = "Invalid credentials. Intrusion attempt logged."
+
+    return render_template("login.html", error=error_message)
+
+#登出路由
+@app.route("/admin/logout")
+def logout():
+    session.pop('is_admin', None)
+    return redirect(url_for('home'))
+
 #Admin Dashboard & Data Export 管理员控制台与数据导出
 @app.route("/admin")
+@admin_required
 def admin():
     conn = get_db_connection()
     cursor = conn.cursor()
@@ -318,6 +352,7 @@ def admin():
 
 #Admin Data Export 管理员面板导出CSV报告
 @app.route("/admin/export")
+@admin_required
 def export_data():
     conn = get_db_connection()
     cursor = conn.cursor()
