@@ -1,0 +1,15 @@
+#PhishHunter Git Ignore List
+.env
+
+git_details.txt
+
+__pycache__/
+*.py[cod]
+
+.pytest_cache/
+
+venv/
+
+database.db
+
+.vscode/
