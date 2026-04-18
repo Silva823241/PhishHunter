@@ -10,30 +10,30 @@ import io
 from flask import Response
 from functools import wraps
 
-#获取当前绝对路径并强制加载.env文件
+#Get absolute path and load environment variables
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 DATABASE = os.path.join(BASE_DIR, 'database.db')
 load_dotenv(os.path.join(BASE_DIR, '.env'))
 
-#初始化Flask应用
+#Initialize Flask application
 app = Flask(__name__)
 
-#核心安全配置
+#Core security configurations
 app.secret_key = os.environ.get('SECRET_KEY', 'secret123')
 ADMIN_PASSWORD = os.environ.get('ADMIN_PASSWORD', 'hunter123')
 
-#The Detection Engine 检测引擎
+#The Detection Engine
 def calculate_score(sender, url, subject, body):
     """
-    基于8项核心检测规则
-    计算邮件的钓鱼风险分数
+    Calculate the phishing risk score
+    based on 8 heuristic detection rules.
     """
     score = 0
     triggered_rules = []
 
     content = (str(subject) + " " + str(body)).lower()
     
-    #用tldextract精准提取发件人和URL的根域名
+    #Extract root domains safely using the tldextract library
     sender_ext = tldextract.extract(str(sender))
     sender_domain = f"{sender_ext.domain}.{sender_ext.suffix}" if sender_ext.domain else ""
     
@@ -42,30 +42,30 @@ def calculate_score(sender, url, subject, body):
         url_ext = tldextract.extract(str(url))
         url_domain = f"{url_ext.domain}.{url_ext.suffix}" if url_ext.domain else ""
 
-    #Rule 1：Free Email Providers 免费公共邮箱检测
+    #Rule 1：Free Email Providers
     free_providers = ['gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com', '126.com', '163.com']
     if sender_domain in free_providers:
         score += 15
         triggered_rules.append("[Sender Anomaly] Originates from a free public email provider.")
 
-    #Rule 2：Generic Greetings 泛化称呼检测
+    #Rule 2：Generic Greetings
     if re.search(r'\b(dear customer|dear client|dear user|dear member|dear account holder)\b', content):
         score += 15
         triggered_rules.append("[Social Engineering] Generic greeting detected (e.g., 'Dear Customer').")
 
-    #Rule 3：Urgency & Threat 紧迫感与威胁
+    #Rule 3：Urgency & Threat
     urgency_keywords = [r'urgent', r'immediately', r'within \d+ hours', r'suspended', r'locked', r'action required', r'permanently cancelled']
     if any(re.search(kw, content) for kw in urgency_keywords):
         score += 20
         triggered_rules.append("[Threat Indicator] High urgency or account suspension threats found in context.")
 
-    #Rule 4：Financial/Sensitive Request 财务与敏感信息索要
+    #Rule 4：Financial/Sensitive Request
     financial_keywords = [r'wire transfer', r'invoice', r'payment details', r'bank details', r'refund', r'gift card', r'credit card']
     if any(re.search(kw, content) for kw in financial_keywords):
         score += 15
         triggered_rules.append("[Financial Risk] Contains requests for payment, wire transfer, or sensitive billing info.")
 
-    #Rule 5: Suspicious Hyphenated Domains 高危组合域名检测
+    #Rule 5: Suspicious Hyphenated Domains
     suspicious_domain_words = ['secure', 'update', 'verify', 'auth', 'alert', 'support', 'refund', 'prize']
     if sender_domain and '-' in sender_domain and any(word in sender_domain for word in suspicious_domain_words):
         score += 20
@@ -75,19 +75,19 @@ def calculate_score(sender, url, subject, body):
         score += 20
         triggered_rules.append("[Domain Anomaly] Destination URL contains high-risk hyphenated keywords typical of phishing links.")
 
-    #Rule 6: URL Shorteners 短链接滥用
+    #Rule 6: URL Shorteners
     shorteners = ['bit.ly', 'tinyurl.com', 't.co', 'ow.ly', 'is.gd']
     if url_domain in shorteners:
         score += 25
         triggered_rules.append("[Obfuscation] URL shortener detected. Often used to mask malicious destinations.")
 
-    #Rule 7：Domain Mismatch 域名不匹配
+    #Rule 7：Domain Mismatch
     if url_domain and sender_domain and sender_domain not in free_providers:
         if sender_domain != url_domain and url_domain not in shorteners:
             score += 25
             triggered_rules.append("[CRITICAL: Domain Mismatch] The destination URL does not match the sender's corporate domain.")
 
-    #Rule 8：BEC / CEO Fraud 商业电子邮件妥协/CEO欺诈
+    #Rule 8：BEC / CEO Fraud
     if not url_domain and re.search(r'wire transfer|bank details|routing number', content) and re.search(r'urgent|today|immediately', content):
         score += 35
         triggered_rules.append("[CRITICAL: BEC Alert] Urgent wire transfer request detected without any external links. High risk of CEO Fraud.")
@@ -99,16 +99,16 @@ def calculate_score(sender, url, subject, body):
         'rules': triggered_rules
     }
 
-#辅助函数helper function
+#Helper Function
 def get_db_connection():
     conn = sqlite3.connect(DATABASE)
     conn.row_factory = sqlite3.Row
     return conn
 
-#Home Page & Mode Selection 首页与模式选择
+#Home Page & Mode Selection
 @app.route("/", methods=['GET', 'POST'])
 def home():
-    #POST请求
+    #Handle form submission
     if request.method == 'POST':
         player_name = request.form.get('player_name')
         raw_mode = request.form.get('game_mode')
@@ -135,10 +135,10 @@ def home():
         session['email_count'] = len(deck)
 
         return redirect(url_for('play'))
-    #GET请求
+    #Render default home page
     return render_template("home.html")
 
-#Game Core Interface & Dealing Logic 游戏核心界面与发牌逻辑
+#Game Core Interface & Dealing Logic
 @app.route("/play")
 def play():
     if 'email_queue' not in session:
@@ -148,7 +148,7 @@ def play():
     
     current_email_id = session['email_queue'][0]
     current_email_number = session['email_count'] - len(session['email_queue']) + 1
-    #有无提示模式
+    #Enable Copilot Hint if training mode is selected
     show_hint = False
     if session.get('game_mode') == 'training':
         show_hint = True
@@ -159,7 +159,7 @@ def play():
     email = cursor.fetchone()
     conn.close()
 
-    #获取系统的风险分析，将其作为Hint模式的提示
+    #Run detection engine to generate system logs for the hint panel
     engine_result = calculate_score(
         sender=email['sender'],
         url=email['url'],
@@ -175,59 +175,59 @@ def play():
                            step=current_email_number,
                            total=session['email_count'])
 
-#Answer Submission & Validation Engine 答案提交与判题引擎
+#Answer Submission & Validation Engine
 @app.route("/submit", methods=['POST'])
 def submit():
-    #获取数据
+    #Retrieve submitted form data
     email_id = request.form.get('email_id')
     player_choice = request.form.get('player_choice')
 
-    #从Session队列中移除当前题目
+    #Remove the completed email from the session queue
     if 'email_queue' in session and len(session['email_queue']) > 0:
-        #转成字符串进行比较
+        #Convert variables to strings for safe ID comparison
         if str(session['email_queue'][0]) == str(email_id):
             email_queue = session['email_queue']
             email_queue.pop(0)
             session['email_queue'] = email_queue
             session.modified = True
 
-    #从数据库获取邮件数据
+    #Fetch original email data from the database
     conn = get_db_connection()
     cursor = conn.cursor()
     cursor.execute('SELECT is_phishing, explanation, body, url, sender, subject FROM emails WHERE id = ?', (email_id,))
     email_data =cursor.fetchone()
 
-    #错误处理机制error handling mechanism
+    #Basic error handling mechanism
     if not email_data:
         conn.close()
         return "Error: Email not found", 404
 
-    #调用检测引擎生成分析数据
+    #Retrieve ground truth and expert explanation
     engine_result = calculate_score(
         sender = email_data['sender'],
         url = email_data['url'],
         subject = email_data['subject'],
         body = email_data['body']
     )
-    #调用户数据生成基本数据
+    #Generate analysis data via the detection engine
     explanation_text = email_data['explanation']
     actual_status = email_data['is_phishing']
 
     system_score = engine_result['score']
     system_logs = engine_result['rules']
-    #判断玩家对错compare user's judgment and truth
-    #布尔逻辑比较boolean logic comparison
+    #Compare player choice with the ground truth
+    #Strict boolean logic evaluation
     player_guessed_phish = (player_choice == 'phish')
     actually_is_phish = (actual_status == 1)
 
     judgment_is_correct = (player_guessed_phish == actually_is_phish)
-    #生成反馈文本
+    #Generate frontend feedback message
     if judgment_is_correct:
         feedback_message = "The judgement was correct."
     else:
         feedback_message = "The judgement was incorrect."
 
-    #游戏日志，记录每一题的得分情况
+    #Save interaction data into session audit logs
     audit_logs = session.get('audit_logs', [])
     audit_logs.append({
         'id': email_id,
@@ -254,34 +254,34 @@ def submit():
                            logs=system_logs,
                            email=email_data)
 
-#Mission Summary & Statistical Report 任务结算与统计报告
+#Mission Summary & Statistical Report
 @app.route("/summarize")
 def summarize():
-    #从Session中提取用户的操作记录
+    #Extract player session records
     audit_logs = session.get('audit_logs', [])
     sample_size = len(audit_logs)
 
     if sample_size == 0:
         return redirect(url_for('home'))
 
-    #初始化计数器
+    #Initialize metric counters
     correct_count = 0
     false_positives = 0
     false_negatives = 0
 
-    #检查用户的每次选择，分成三种情况
+    #Categorise player decisions into distinct outcomes
     for record in audit_logs:
         if record['is_correct']:
             correct_count += 1
         else:
             if record['player_choice'] == 'phish':
-                #玩家选Phish，但结果错误，说明真相是Legit，误报 (FP)
+                #False Positive (FP): Player guessed phish, but the email is legit
                 false_positives += 1
             elif record['player_choice'] == 'legit':
-                #玩家选Legit，但结果错误，说明真相是Phish，漏报 (FN)
+                #False Negative (FN): Player guessed legit, but the email is a threat
                 false_negatives += 1
 
-    #计算百分比
+    #Calculate final performance percentages
     accuracy = round((correct_count / sample_size) * 100, 1)
     fp_rate = round((false_positives / sample_size) * 100, 1)
     fn_rate = round((false_negatives / sample_size) * 100, 1)
@@ -294,7 +294,7 @@ def summarize():
                            fn_rate=fn_rate,
                            audit_logs=audit_logs)
 
-#Admin Authentication & Session Management 管理员身份验证与会话管理
+#Admin Authentication & Session Management
 def admin_required(f):
     @wraps(f)
     def decorated_function(*args, **kwargs):
@@ -303,7 +303,7 @@ def admin_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
-#登陆路由
+#Admin Login Route
 @app.route("/admin/login", methods=['GET', 'POST'])
 def login():
     error_message = None
@@ -318,13 +318,13 @@ def login():
 
     return render_template("login.html", error=error_message)
 
-#登出路由
+#Admin Logout Route
 @app.route("/admin/logout")
 def logout():
     session.pop('is_admin', None)
     return redirect(url_for('home'))
 
-#Admin Dashboard & Data Export 管理员控制台与数据导出
+#Admin Dashboard
 @app.route("/admin")
 @admin_required
 def admin():
@@ -350,14 +350,14 @@ def admin():
 
     return render_template("admin.html", records=all_records)
 
-#Admin Data Export 管理员面板导出CSV报告
+#Admin Data Export
 @app.route("/admin/export")
 @admin_required
 def export_data():
     conn = get_db_connection()
     cursor = conn.cursor()
     
-    # 提取用来评估Confusion Matrix的数据
+    #Query raw data required for the confusion matrix evaluation
     cursor.execute('''
         SELECT 
             results.id,
@@ -375,12 +375,12 @@ def export_data():
     records = cursor.fetchall()
     conn.close()
 
-    #在内存中创建一个字符串缓冲区
+    #Create an in-memory string buffer
     output = io.StringIO()
-    #创建一个CSV写入器
+    #Initialize the CSV writer
     csv_exporter = csv.writer(output)
 
-    #写入表头
+    #Write the CSV header row
     csv_exporter.writerow([
         'Record ID',
         'Timestamp',
@@ -392,7 +392,7 @@ def export_data():
         'Is Correct'
     ])
 
-    #遍历数据库结果，逐行写入数据
+    #Iterate through database results and write data rows
     for row in records:
         csv_exporter.writerow([
             row['id'],
@@ -405,7 +405,7 @@ def export_data():
             row['is_correct']
         ])
 
-    #组装HTTP响应，提取缓冲区的内容
+    #Package the buffer content into an HTTP response
     response = Response(output.getvalue(), mimetype='text/csv')
     response.headers["Content-Disposition"] = "attachment; filename=player_data.csv"
 

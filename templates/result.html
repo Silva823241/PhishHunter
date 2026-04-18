@@ -41,7 +41,7 @@
                 
                 <hr class="email-divider">
                 
-                <div class="email-body-text">{{ email['body'] | urlize }}</div>
+                <div class="email-body-text">{{ email['body'] | safe }}</div>
             </div>
         </details>
         <div class="action-area">

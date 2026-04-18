@@ -2,20 +2,24 @@ import sqlite3
 import os
 import csv
 
+#Define file paths
 database="database.db"
 csv_file = "emails.csv"
 
+#SECURITY WARNING: Hard-deleting the database file poses a severe data loss risk.
+#This script is strictly designed for local development and initial testing.
+#Future production versions must implement a safe, non-destructive data migration mechanism.
 if os.path.exists(database):
     os.remove(database)
-    print("旧数据库已成功删除")
+    print("Old database deleted successfully.")
 
 conn = sqlite3.connect("database.db")
 cursor = conn.cursor()
 
 cursor.execute("PRAGMA foreign_keys = ON;")
 
-#emails题目表
-print("正在创建emails表...")
+#Create the emails table to store the scenario dataset
+print("Creating emails table...")
 cursor.execute('''
 CREATE TABLE emails (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -29,8 +33,8 @@ CREATE TABLE emails (
 )
 ''')
 
-#results结果表
-print("正在创建results表...")
+#Create the results table to store player interaction records
+print("Creating results table...")
 cursor.execute('''
 CREATE TABLE results (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -44,8 +48,8 @@ CREATE TABLE results (
 )
 ''')
 
-#读取CSV文件并导入数据
-print("正在从 CSV 加载数据...")
+#Open the CSV dataset safely with UTF-8
+print("Loading data from CSV file...")
 with open('emails.csv', 'r', encoding='utf-8') as file:
     reader = csv.DictReader(file) 
     
@@ -65,4 +69,4 @@ with open('emails.csv', 'r', encoding='utf-8') as file:
 
 conn.commit()
 conn.close()
-print("数据库初始化完成。")
+print("Database initialization finished.")
